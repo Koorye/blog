@@ -1,21 +1,20 @@
 ---
-title: Oriented Reppoints解析
+title: Oriented Reppoints
 date: 2022-8-10 19:47:00
 tags: [深度学习,目标检测]
 categories: 深度学习
 description: Oriented Reppoints是一种基于点集表示的目标检测方法，通过在每个特征点上预测若干偏移点来构造预测框。本文对Reppoints的网络结构、前馈细节、推理流程、训练方法等进行了详细解析，同时对Oriented Reppoints的改动进行了介绍。
 ---
 
-# Oriented Reppoints解析
-## 简介
+![Reppoints](https://raw.githubusercontent.com/Koorye/my-img/master/img/20220810132347.png)
+
 深度学习在传统目标检测领域取得了很大的进展，然而在旋转目标检测上，传统的目标检测方法却有许多困难。由于目标边界框方向不定，基于水平边界框的检测方法无法适用。一些检测方法引入角度参数，然而这将导致回归的边界和顺序问题，导致损失不连续、回归困难等问题。
+
+<!-- more -->
 
 Reppoints是一种基于点集表示的目标检测方法，通过在每个特征点上预测若干偏移点来构造预测框。具体来说，Reppoints可分为两个阶段：
 - 初始阶段：在回归特征图$H_{reg}\in\mathbb{R}^{B\times C\times H\times W}$上进行卷积，生成初始阶段的偏移量热图$H_{\Delta pt}\in\mathbb{R}^{B\times (N*2)\times H\times W}$，其中$N$表示每个特征点上预测点的数量。
 - 细化阶段：将初始阶段的偏移量作为可变形卷积的偏移量，在回归特征图上进行卷积，生成细化阶段的偏移量热图$H_{\Delta pt}'\in\mathbb{R}^{B\times (N*2)\times H\times W}$；将初始阶段的偏移量作为可变形卷积的偏移量，在类别特征图上进行卷积，生成类别置信度热图$H_{cls}\in\mathbb{R}^{B\times C\times H\times W}$，其中$C$表示类别通道数。
-
-![Reppoints](https://raw.githubusercontent.com/Koorye/my-img/master/img/20220810132347.png)
-
 
 而在推理阶段，根据每个特征点的坐标和预测特征点上的点集偏移量，构造每个特征点的预测框，进行topk和NMS获得最终结果。
 

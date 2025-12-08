@@ -8,6 +8,8 @@ description: 利用Hexo搭建博客，部署到GitHub上，使用Next主题，�
 
 前置准备：配置好Node.js和Git，并注册一个GitHub账号。
 
+<!-- more -->
+
 # 创建本地文件
 
 使用npm包管理器全局安装Hexo：

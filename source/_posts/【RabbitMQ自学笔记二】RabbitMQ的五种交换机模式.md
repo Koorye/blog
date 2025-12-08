@@ -1,5 +1,5 @@
 ---
-title: 【RabbitMQ自学笔记二】RabbitMQ的五种交换机模式
+title: 【RabbitMQ自学笔记】RabbitMQ的五种交换机模式
 date: 2020-07-18 21:13:46
 tags: [后端,RabbitMQ]
 categories: 后端
@@ -7,6 +7,8 @@ description: 本文将介绍RabbitMQ的五种交换机模式：工作模式、�
 ---
 
 上一期的Hello World模型是RabbitMQ最简单的工作模式，这一期我们将继续深入，了解RabbitMQ更为复杂的工作模式。
+
+<!-- more -->
 
 # RabbitMQ的五种交换机模式
 

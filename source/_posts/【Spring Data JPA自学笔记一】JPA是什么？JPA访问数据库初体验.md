@@ -1,5 +1,5 @@
 ---
-title: 【Spring Data JPA自学笔记一】JPA是什么？JPA访问数据库初体验
+title: 【Spring Data JPA自学笔记】JPA是什么？JPA访问数据库初体验
 date: 2020-07-15 17:37:45
 tags: [后端,JPA,Hibernate]
 categories: 后端
@@ -7,10 +7,9 @@ description: JPA是Java Persistence API的简称，中文名Java持久层API，�
 ---
 
 > JPA是Java Persistence API的简称，中文名Java持久层API，是JDK 5.0注解或XML描述对象－关系表的映射关系，并将运行期的实体对象持久化到数据库中。
-> 
 > Sun引入新的JPA ORM规范出于两个原因：其一，简化现有Java EE和Java SE应用开发工作；其二，Sun希望整合ORM技术，实现天下归一。
->
-> ——摘自百度百科
+
+<!-- more -->
 
 # JPA是什么？
 

@@ -8,7 +8,9 @@ description: WSL2是Windows Subsystem for Linux的第二代，支持原生Docker
 
 原先的WSL不支持Docker守护线程，然而，WSL2的更新彻底解决了这个问题。
 
-WSL2彻底重构WSL，支持原生Docker的安装、启动，同时运行速度也大大加快。这么好的WSL哪里才能买得到呢？
+WSL2彻底重构WSL，支持原生Docker的安装、启动，同时运行速度也大大加快。
+
+<!-- more -->
 
 # 升级WSL2
 

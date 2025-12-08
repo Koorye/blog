@@ -8,6 +8,8 @@ description: 本文主要介绍Windows Subsystem for Linux（WSL）的安装与�
 
 Windows Subsystem for Linux（简称WSL）是一个在Windows 10上能够运行原生Linux二进制可执行文件（ELF格式）的兼容层。它是由微软与Canonical公司合作开发，其目标是使纯正的Ubuntu 14.04 "Trusty Tahr"映像能下载和解压到用户的本地计算机，并且映像内的工具和实用工具能在此子系统上原生运行。
 
+<!-- more -->
+
 # 安装与配置WSL
 ## 安装WSL
 

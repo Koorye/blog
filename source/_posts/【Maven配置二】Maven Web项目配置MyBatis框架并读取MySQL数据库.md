@@ -1,5 +1,5 @@
 ---
-title: 【Maven配置二】Maven Web项目配置MyBatis框架并读取MySQL数据库
+title: 【Maven配置】Maven Web项目配置MyBatis框架并读取MySQL数据库
 date: 2020-04-29 19:03:21
 tags: [后端,MyBatis,Maven]
 categories: 后端
@@ -9,6 +9,8 @@ description: 本文介绍了如何使用Maven配置MyBatis框架，通过MyBatis
 上一期中我们用`intellij idea`完成了`Maven`项目的配置，内嵌`jetty`插件构建服务器，并安装了`jstl`标签库。
 
 我们知道可以使用`jdbc`对数据库进行增删改查，但是这样代码量很大，而且是硬编码，不够灵活多变，效率也不高。`MyBatis`为我们提供了更好的解决方案，让我们为`Maven`配置`MyBatis`框架。
+
+<!-- more -->
 
 ----
 # 提供数据库文件

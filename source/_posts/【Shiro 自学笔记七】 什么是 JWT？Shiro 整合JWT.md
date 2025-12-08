@@ -1,5 +1,5 @@
 ---
-title: 【Shiro 自学笔记七】 什么是 JWT？Shiro 整合JWT
+title: 【Shiro 自学笔记】 什么是 JWT？Shiro 整合JWT
 date: 2020-07-25 18:01:59
 tags: [后端,安全,Shiro,JWT]
 categories: 后端
@@ -7,6 +7,8 @@ description: 本文介绍了什么是 JWT，以及如何使用 JWT。
 ---
 
 JWT 全称 JSON Web Token，是一种用于通信双方之间传递安全信息的简洁的、URL安全的表述性声明规范，经常用在跨域身份验证。本期内容与 Shiro 无关，不过在下一期我们就会整合 Shiro 和 JWT。
+
+<!-- more -->
 
 # 什么是 JWT
 

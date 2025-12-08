@@ -1,5 +1,5 @@
 ---
-title: 【Redis自学笔记六】Docker搭建Redis集群，主从复制和哨兵模式
+title: 【Redis自学笔记】Docker搭建Redis集群，主从复制和哨兵模式
 date: 2020-07-21 05:35:15
 tags: [数据库,Redis,Docker]
 categories: 数据库

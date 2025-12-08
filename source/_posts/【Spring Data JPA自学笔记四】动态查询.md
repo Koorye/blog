@@ -1,5 +1,5 @@
 ---
-title: 【Spring Data JPA自学笔记四】动态查询
+title: 【Spring Data JPA自学笔记】动态查询
 date: 2020-07-17 16:16:04
 tags: [后端,Spring Data JPA]
 categories: 后端
@@ -7,6 +7,8 @@ description: Spring Data JPA是Spring Data的一个子项目，是对JPA的一�
 ---
 
 上一期介绍了Spring Data JPA的各种查询方法，这一期来详细讲一下动态查询类，` JpaSpecificationExecutor`.
+
+<!-- more -->
 
 # JpaSpecificationExecutor接口
 

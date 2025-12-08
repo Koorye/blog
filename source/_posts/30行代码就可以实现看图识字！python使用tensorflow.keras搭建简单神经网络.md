@@ -10,6 +10,8 @@ description: Tensorflow2中内置了Keras库，Keras是一个由Python编写的�
 
 `Tensorflow2`中内置了`Keras`库，`Keras`是一个由`Python`编写的开源人工神经网络库，可以作为`Tensorflow`、`Microsoft-CNTK`和`Theano`的高阶应用程序接口，进行深度学习模型的设计、调试、评估、应用和可视化。用`Tensorflow2`中自带的`Keras`库，会使得搭建神经网络变得非常简单友好。
 
+<!-- more -->
+
 学习神经网络需要的前置知识有：
 - `numpy`（必需）；
 - `pandas`；

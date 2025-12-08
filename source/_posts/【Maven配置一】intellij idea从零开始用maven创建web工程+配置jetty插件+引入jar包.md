@@ -1,5 +1,5 @@
 ---
-title: 【Maven配置一】intellij idea从零开始用maven创建web工程+配置jetty插件+引入jar包
+title: 【Maven配置】intellij idea从零开始用maven创建web工程+配置jetty插件+引入jar包
 date: 2020-04-28 16:34:51
 tags: [后端,Maven]
 categories: 后端
@@ -9,6 +9,8 @@ description: Maven是一个项目管理工具软件，它基于项目对象模�
 `Maven`项目对象模型`(POM)`，可以通过一小段描述信息来管理项目的构建，报告和文档的项目管理工具软件。
 
 通过使用`Maven`，我们可以便捷的使用一段代码来引入`jar`包，从而不再为杂乱的引用而烦恼，同时远离`jar`包各种报错的折磨。
+
+<!-- more -->
 
 ----
 

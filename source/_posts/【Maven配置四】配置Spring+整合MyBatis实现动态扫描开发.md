@@ -1,5 +1,5 @@
 ---
-title: 【Maven配置四】配置Spring+整合MyBatis实现动态扫描开发
+title: 【Maven配置】配置Spring+整合MyBatis实现动态扫描开发
 date: 2020-05-02 14:51:01
 tags: [后端,Spring,MyBatis,Maven]
 categories: 后端
@@ -9,6 +9,8 @@ description: 本文介绍了如何使用Maven配置Spring+整合MyBatis实现动
 `Spring`框架是一个开放源代码的`J2EE`应用程序框架，它使得我们的开发过程更简单，可以大大减少工作量，提高效率。`spring`具有轻量化、`ioc`（控制反转）、`aop`（面向切面编程）思想、`mvc`模式等特性，在企业中被广泛使用。
 
 今天我们使用`Maven`完成`spring`的配置以及和`MyBatis`的整合。
+
+<!-- more -->
 
 ----
 # 动态扫描过程图

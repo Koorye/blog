@@ -1,5 +1,5 @@
 ---
-title: 【Elasticsearch 自学笔记三】Spring Boot 整合 ES
+title: 【Elasticsearch 自学笔记】Spring Boot 整合 ES
 date: 2020-08-06 16:14:49
 tags: [数据库, Elasticsearch, Spring Boot]
 categories: [数据库]
@@ -7,6 +7,8 @@ description: 本文介绍了 Spring Boot 整合 Elasticsearch 的方法，包括
 ---
 
 这一期我们用 Spring Boot + Spring Data Elasticsearch 整合 ES.
+
+<!-- more -->
 
 # 导入依赖
 

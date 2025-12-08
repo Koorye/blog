@@ -1,5 +1,5 @@
 ---
-title: 【Shiro 自学笔记一】Shiro 的基本流程与 Hello World
+title: 【Shiro 自学笔记】Shiro 的基本流程与 Hello World
 date: 2020-07-24 03:30:03
 tags: [后端,安全,Shiro]
 categories: 后端
@@ -8,7 +8,8 @@ description: Shiro是一个强大且易用的Java安全框架,执行身份验证
 
 > Apache Shiro是一个强大且易用的Java安全框架,执行身份验证、授权、密码和会话管理。使用Shiro的易于理解的API,您可以快速、轻松地获得任何应用程序,从最小的移动应用程序到最大的网络和企业应用程序。
 >
-> ——  摘自百度百科
+
+<!-- more -->
 
 # 什么是 Shiro
 

@@ -1,12 +1,10 @@
 ---
-title: 【Spring Data JPA自学笔记五】一对多、多对多和级联
+title: 【Spring Data JPA自学笔记】一对多、多对多和级联
 date: 2020-07-17 20:38:03
 tags: [后端,Spring Data JPA]
 categories: 后端
 description: 之前的所有操作都是在单表查询的前提下，这一期我们要了解Spring Data JPA多表查询的各种配置。
 ---
-
-@[toc]
 
 之前的所有操作都是在单表查询的前提下，这一期我们要了解Spring Data JPA多表查询的各种配置。
 

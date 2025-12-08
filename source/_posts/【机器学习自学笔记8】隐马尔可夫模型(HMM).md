@@ -1,5 +1,5 @@
 ---
-title: 【机器学习自学笔记8】隐马尔可夫模型(HMM)
+title: 【机器学习自学笔记】隐马尔可夫模型(HMM)
 date: 2021-01-25 21:06:06
 tags: [机器学习, 隐马尔可夫模型]
 categories: 机器学习
@@ -7,8 +7,6 @@ description: 隐马尔可夫模型（Hidden Markov Model，HMM）是统计模型
 ---
 
 > 隐马尔可夫模型（Hidden Markov Model，HMM）是统计模型，它用来描述一个含有隐含未知参数的马尔可夫过程。其难点是从可观察的参数中确定该过程的隐含参数。然后利用这些参数来作进一步的分析，例如模式识别。
-
-# 隐马尔可夫模型的结构
 
 HMM 模型是一种生成式模型。
 
@@ -26,8 +24,26 @@ $$
 $$
 O=\{O_1,O_2,\dots,O_n\}
 $$
-则 HMM 模型的结构如下图所示：
-![image-20210125161351112](https://i-blog.csdnimg.cn/blog_migrate/521d126b0ad5eb425b0fbb4fa8f45d15.png)
+
+则HMM 的基本假设为：
+
+$$
+P\{X_t|X_1,X_2,\dots,X_{t-1}\}=P\{X_t|X_{t-1}\}
+$$
+
+$$
+P\{O_t|X_1,X_2,\dots,X_t,O_1,O_2,\dots,O_{t-1}\}=P\{O_t|X_t\}
+$$
+
+$$
+P\{X_t|X_{t-1}\}=P\{X_s|X_{s-1}\},if\quad X_t=X_s\quad and\quad X_{t-1}=X_{s-1}
+$$
+
+$$
+P\{O_t|X_t\}=P\{O_s|X_s\},if\quad O_t=O_s\quad and\quad X_t=X_s
+$$
+
+<!-- more -->
 
 # 隐马尔科夫模型的假设
 

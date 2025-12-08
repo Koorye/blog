@@ -8,6 +8,8 @@ description: 本文对比了jQuery和vue+axios发送ajax请求的方法和不同
 
 axios和jQuery的ajax本质上都是对原生XHR的封装，不过axios符合最新的ES规范。因此，在用vue编写js时，使用axios而不是jQuery的ajax应该是更好的方案。
 
+<!-- more -->
+
 axios和jQuery的ajax用法大多相同，不过还是有少数地方不一样，我们来对比一下。由于axios经常与vue结合，这里笔者采用vue+axios实现axios版ajax。
 
 # post请求

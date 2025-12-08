@@ -1,5 +1,5 @@
 ---
-title: 【Shiro 自学笔记五】Spring Boot 整合 Shiro + Spring Data JPA 加密与验证
+title: 【Shiro 自学笔记】Spring Boot 整合 Shiro + Spring Data JPA 加密与验证
 date: 2020-07-24 03:33:41
 tags: [后端,安全,Shiro,SpringBoot]
 categories: 后端
@@ -7,6 +7,8 @@ description: 本文介绍了如何在 Spring Boot 环境下使用 Shiro 整合 S
 ---
 
 上一期我们整合了 Spring Boot，但是用的是假数据而且是明文。这一期我们将实现数据库整合和加密。
+
+<!-- more -->
 
 # 配置数据库
 

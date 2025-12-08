@@ -1,5 +1,5 @@
 ---
-title: 【Spring Data JPA自学笔记三】Spring Data JPA的基础和高级查询方法
+title: 【Spring Data JPA自学笔记】Spring Data JPA的基础和高级查询方法
 date: 2020-07-16 23:26:58
 tags: [后端,Spring Data JPA]
 categories: 后端
@@ -7,6 +7,8 @@ description: 本文将深入了解Spring Data JPA提供的一些复杂查询方�
 ---
 
 上一期我们初识了Spring Data JPA，完成了基本配置和简单查询。今天我们将深入了解Spring Data JPA提供的一些复杂查询方法。
+
+<!-- more -->
 
 # 调用接口的基础方法查询
 

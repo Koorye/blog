@@ -1,5 +1,5 @@
 ---
-title: 【RabbitMQ自学笔记一】什么是MQ？RabbitMQ的安装与Hello World
+title: 【RabbitMQ自学笔记】什么是MQ？RabbitMQ的安装与Hello World
 date: 2020-07-18 19:27:54
 tags: [后端,RabbitMQ]
 categories: 后端
@@ -7,8 +7,8 @@ description: MQ（Message Queue）消息队列，是基础数据结构中“先�
 ---
 
 > MQ（Message Queue）消息队列，是基础数据结构中“先进先出”的一种数据结构。一般用来解决应用解耦，异步消息，流量削锋等问题，实现高性能，高可用，可伸缩和最终一致性架构。
->
-> —— 摘自百度百科
+
+<!-- more -->
 
 # 什么是MQ？
 

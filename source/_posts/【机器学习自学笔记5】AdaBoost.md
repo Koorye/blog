@@ -1,5 +1,5 @@
 ---
-title: 【机器学习自学笔记5】AdaBoost
+title: 【机器学习自学笔记】AdaBoost
 date: 2020-10-30 19:19:29
 tags: [机器学习, 集成学习]
 categories: 机器学习

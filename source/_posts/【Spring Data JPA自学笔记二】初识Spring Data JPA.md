@@ -1,5 +1,5 @@
 ---
-title: 【Spring Data JPA自学笔记二】初识Spring Data JPA
+title: 【Spring Data JPA自学笔记】初识Spring Data JPA
 date: 2020-07-16 18:56:21
 tags: [后端,Spring Data JPA]
 categories: 后端
@@ -7,6 +7,8 @@ description: Spring Data JPA是Spring数据家族的一部分，它使得实现�
 ---
 
 > Spring Data JPA是Spring数据家族的一部分，它使得实现基于JPA访问数据库变得很容易。它增强了对JPA的支持，使得构建使用数据访问技术的spring驱动的应用程序变得更加容易。
+
+<!-- more -->
 
 # Spring Data JPA是什么？
 

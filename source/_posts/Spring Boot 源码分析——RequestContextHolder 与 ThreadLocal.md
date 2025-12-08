@@ -10,6 +10,8 @@ description: Spring Boot 如何为每个请求分配线程，在线程中注入�
 
 进一步考虑，Spring Boot 是如何实现这一过程的呢？Spring Boot 如何为每个请求分配线程，在线程中注入请求信息，又如何通过线程取出请求呢？
 
+<!-- more -->
+
 # RequestContextHolder
 
 源码：

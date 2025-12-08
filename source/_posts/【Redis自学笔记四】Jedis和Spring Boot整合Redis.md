@@ -1,5 +1,5 @@
 ---
-title: 【Redis自学笔记四】Jedis和Spring Boot整合Redis
+title: 【Redis自学笔记】Jedis和Spring Boot整合Redis
 date: 2020-07-21 00:17:13
 tags: [数据库,Redis,Spring Boot]
 categories: 数据库
@@ -7,6 +7,8 @@ description: Jedis是官方推荐的Redis Java连接开发工具。这一期我�
 ---
 
 Jedis是官方推荐的Redis Java连接开发工具。这一期我们来了解Jedis和Spring Boot如何整合Redis。
+
+<!-- more -->
 
 # Jedis
 

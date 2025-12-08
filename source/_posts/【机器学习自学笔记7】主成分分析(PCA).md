@@ -1,16 +1,10 @@
 ---
-title: 【机器学习自学笔记7】主成分分析(PCA)
+title: 【机器学习自学笔记】主成分分析(PCA)
 date: 2020-11-16 17:07:09
 tags: [机器学习, 降维]
 categories: 机器学习
 description: PCA（Principal Component Analysis） 是一种常见的数据分析方式，常用于高维数据的降维，可用于提取数据的主要特征分量。
 ---
-
-PCA（Principal Component Analysis） 是一种常见的数据分析方式，常用于高维数据的降维，可用于提取数据的主要特征分量。
-
-<!-- more -->
-
-# 维数灾难
 
 > 维数灾难(Curse of Dimensionality)：通常是指在涉及到向量的计算的问题中，随着维数的增加，计算量呈指数倍增长的一种现象。
 
@@ -18,7 +12,7 @@ PCA（Principal Component Analysis） 是一种常见的数据分析方式，常
 
 为了减少计算量、增加准确度，我们有必要按照一定的规则去除一些维度 (特征)，这便是降维算法。PCA 算法就是机器学习中的典型降维算法。
 
-
+<!-- more -->
 
 # PCA
 

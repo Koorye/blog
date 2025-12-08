@@ -1,5 +1,5 @@
 ---
-title: 【最新】Qt5.13及以上版本如何访问MySQL数据库
+title: Qt5.13及以上版本如何访问MySQL数据库
 date: 2020-06-05 01:45:32
 tags: [前端,Qt,MySQL]
 categories: [前端]
@@ -7,6 +7,8 @@ description: Qt访问数据库的坑还是挺多的。在5.13及以上版本中�
 ---
 
 Qt访问数据库的坑还是挺多的。在5.13及以上版本中，QMYSQL驱动被去除了，不能直接使用。在新版本中访问MySQL还是挺麻烦的，故在此记录一下。
+
+<!-- more -->
 
 # 安装Qt时的坑
 首先前往官网下载Qt：[Qt下载地址](http://download.qt.io/archive/qt/)

@@ -6,6 +6,10 @@ categories: 后端
 description: 本文介绍了Spring Boot整合MyBatis和Druid连接池，使用MyBatis Generator生成代码，以及动态扫描开发的方法。
 ---
 
+> 本文介绍了Spring Boot整合MyBatis和Druid连接池，使用MyBatis Generator生成代码，以及动态扫描开发的方法。
+
+<!-- more -->
+
 # 添加配置
 ## 配置pom.xml
 在pom.xml中添加druid连接池、MyBatis框架、MySQL驱动的依赖：

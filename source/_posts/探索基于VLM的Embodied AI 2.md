@@ -6,15 +6,13 @@ categories: 深度学习
 description: 本文总结了基于视觉语言大模型的Embodied AI的发展现状，包括VLM的发展、Embodied AI的共同挑战、数据集、评测、方法等方面的内容。
 ---
 
-# 探索基于VLM的Embodied AI
-
-## VLM的发展
-
 ![](https://s2.loli.net/2025/03/06/EWkvDB83KiUGMyO.png)
 
-1. 将VLM视为拥有大量知识的“世界模型”和通用助手
+Embodied AI指的是具备感知、理解和行动能力的智能体，能够在物理或虚拟环境中执行任务。近年来，视觉语言大模型（VLM）在自然语言处理和计算机视觉领域取得了显著进展，为Embodied AI的发展提供了新的机遇。
 
-2. 从通用任务的涨点转向特定问题和任务的探索
+本文将探讨基于VLM的Embodied AI的最新进展，包括其面临的挑战、数据集、评测方法以及具体的方法论。
+
+<!-- more -->
 
 ## VLM 与 Embodied AI 的共同挑战
 

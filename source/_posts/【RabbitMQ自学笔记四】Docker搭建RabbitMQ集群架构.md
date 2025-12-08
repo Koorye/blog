@@ -1,5 +1,5 @@
 ---
-title: 【RabbitMQ自学笔记四】Docker搭建RabbitMQ集群架构
+title: 【RabbitMQ自学笔记】Docker搭建RabbitMQ集群架构
 date: 2020-07-19 19:47:13
 tags: [后端,RabbitMQ,Docker]
 categories: 后端
@@ -7,6 +7,8 @@ description: 搭建RabbitMQ集群可以在一台RabbitMQ宕机时让另一台继
 ---
 
 搭建RabbitMQ集群可以在一台RabbitMQ宕机时让另一台继续工作，同时可以添加更多节点来扩展消息通信的吞吐量。本期我们就来搭建RabbitMQ集群。
+
+<!-- more -->
 
 # RabbitMQ的集群模式
 

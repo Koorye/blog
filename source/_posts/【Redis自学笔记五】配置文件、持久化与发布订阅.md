@@ -1,5 +1,5 @@
 ---
-title: 【Redis自学笔记五】配置文件、持久化与发布订阅
+title: 【Redis自学笔记】配置文件、持久化与发布订阅
 date: 2020-07-21 01:55:31
 tags: [数据库,Redis]
 categories: 数据库
@@ -7,6 +7,8 @@ description: 本期我们来细看Redis的配置文件，通过配置文件了�
 ---
 
 本期我们来细看Redis的配置文件，通过配置文件了解Redis的持久化等机制。
+
+<!-- more -->
 
 # 基本配置
 

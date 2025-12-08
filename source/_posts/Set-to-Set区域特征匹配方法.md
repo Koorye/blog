@@ -1,10 +1,18 @@
 ---
-title: 集合到集合区域特征匹配方法详解
+title: Set-to-Set区域特征匹配方法
 date: 2023-9-27 19:47:00
 tags: [深度学习,小样本学习]
 categories: 深度学习
 description: 本文详细介绍了DeepEMD、DeepEMDv2、PLOT、POUF等集合到集合区域特征匹配方法的原理和实现细节。
 ---
+
+![image.png](https://raw.githubusercontent.com/Koorye/my-images/master/img/202309270954175.png)
+
+随着深度学习的发展，计算机视觉领域取得了显著进展。然而，在小样本学习（Few-Shot Learning）场景下，传统的全局特征匹配方法往往难以捕捉图像中的细粒度信息，导致性能下降。
+
+为了解决这一问题，研究者提出了Set-to-Set区域特征匹配方法，通过比较图像中的局部区域特征来提升匹配效果。
+
+<!-- more -->
 
 # 方法
 ## DeepEMD (CVPR 2020)

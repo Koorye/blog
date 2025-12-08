@@ -6,7 +6,6 @@ categories: 前端
 description: 本文介绍了如何使用jQuery实现静态html+ajax请求访问MySQL数据库并显示数据的方法。
 ---
 
-# 静态html+ajax与jsp
 为什么要使用`ajax`请求，而不用`jsp`的`el`表达式和`jstl`方便的得到数据呢？
 
 - **优点一:** 前后端分离
@@ -16,20 +15,8 @@ description: 本文介绍了如何使用jQuery实现静态html+ajax请求访问M
 - **优点三:** 服务器压力更小
 既然`jsp`是`servlet`，那么无论是编译还是访问，都需要占用服务器资源，前后端分离可以有效缓解问题。
 
-# ajax访问流程图
-```mermaid
-graph TD
-html(静态html)
-servlet(servlet)
-dao(dao)
-sql(MySQL数据库)
-html-->|发起ajax请求|servlet
-servlet-->|发起dao请求|dao
-dao-->|发起访问请求|sql
-sql-->|得到数据集|dao
-dao-->|返回数据列表|servlet
-servlet-->|返回数据串, 可以使用json|html
-```
+<!-- more -->
+
 # 前期准备
 ## 配置jQuery
 在`web`/`webapp`（具体目录名根据项目类型判断）目录下新建一个`js`目录，导入`jQuery-x.x.x.js`文件，脚本下载地址：[jQuery下载](https://jquery.com/download/)

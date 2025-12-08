@@ -10,6 +10,8 @@ description: 本文介绍了Spring Boot的国际化实现，包括配置国际�
 
 Spring boot为我们实现国际化提供了非常方便的方法，我们不再需要自行配置xml，这些配置spring boot已经帮我们自动实现。
 
+<!-- more -->
+
 ----
 
 # 前期准备

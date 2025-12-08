@@ -1,5 +1,5 @@
 ---
-title: 【Redis自学笔记一】什么是NoSQL？Docker启动Redis
+title: 【Redis自学笔记】什么是NoSQL？Docker启动Redis
 date: 2020-07-20 10:36:55
 tags: [数据库,Redis,Docker]
 categories: 数据库
@@ -7,8 +7,8 @@ description: Redis是一个开源的使用ANSI C语言编写、支持网络、�
 ---
 
 > Redis（Remote Dictionary Server )，即远程字典服务，是一个开源的使用ANSI C语言编写、支持网络、可基于内存亦可持久化的日志型、Key-Value数据库，并提供多种语言的API。从2010年3月15日起，Redis的开发工作由VMware主持。从2013年5月开始，Redis的开发由Pivotal赞助。
->
-> ——  摘自百度百科
+
+<!-- more -->
 
 # 什么是NoSQL
 

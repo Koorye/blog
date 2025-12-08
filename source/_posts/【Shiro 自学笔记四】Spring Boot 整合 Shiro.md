@@ -1,5 +1,5 @@
 ---
-title: 【Shiro 自学笔记四】Spring Boot 整合 Shiro
+title: 【Shiro 自学笔记】Spring Boot 整合 Shiro
 date: 2020-07-24 03:32:43
 tags: [后端,安全,Shiro,SpringBoot]
 categories: 后端
@@ -7,6 +7,8 @@ description: 本文介绍了如何在 Spring Boot 环境下使用 Shiro。
 ---
 
 这一期我们将使用 Spring Boot 整合 Shiro 并实现登录验证和授权认证功能。
+
+<!-- more -->
 
 # 导入依赖
 

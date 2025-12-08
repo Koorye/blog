@@ -1,5 +1,5 @@
 ---
-title: 【Redis自学笔记二】Redis的基本命令和数据类型
+title: 【Redis自学笔记】Redis的基本命令和数据类型
 date: 2020-07-20 10:38:02
 tags: [数据库,Redis]
 categories: 数据库
@@ -7,6 +7,8 @@ description: 本期我们将学习Redis的基本命令和数据类型，包括St
 ---
 
 上一期我们完成了Redis的安装，本期将开始使用Redis的一些命令和了解数据类型。
+
+<!-- more -->
 
 # 基本命令
 

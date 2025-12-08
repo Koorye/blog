@@ -1,5 +1,5 @@
 ---
-title: 【Maven配置三】Maven Web项目配置MyBatis Generator插件自动生成代码+访问MySQL数据库
+title: 【Maven配置】Maven Web项目配置MyBatis Generator插件自动生成代码+访问MySQL数据库
 date: 2020-04-30 15:52:40
 tags: [后端,MyBatis,Maven]
 categories: 后端
@@ -11,6 +11,8 @@ description: 本文介绍了如何使用Maven配置MyBatis Generator插件自动
 `MyBatis Generator`为我们很好的解决了这个问题，它能自动生成实现类和`mapper`映射，我们要做的只是直接调用它生成的代码访问数据库。
 
 那我们就开始配置`MyBatis Generator`，**以下操作全都基于`MyBatis`框架配置完成的情况！**
+
+<!-- more -->
 
 ----
 

@@ -1,5 +1,5 @@
 ---
-title: 【RabbitMQ自学笔记三】Spring Boot整合RabbitMQ
+title: 【RabbitMQ自学笔记】Spring Boot整合RabbitMQ
 date: 2020-07-19 16:33:16
 tags: [后端,RabbitMQ,Spring Boot]
 categories: 后端
@@ -7,6 +7,8 @@ description: 本文将使用Spring Boot完成上一期RabbitMQ5种模型的整�
 ---
 
 本文将使用Spring Boot完成上一期RabbitMQ5种模型的整合。
+
+<!-- more -->
 
 # 配置RabbitMQ
 

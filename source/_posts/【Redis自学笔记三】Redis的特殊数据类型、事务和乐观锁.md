@@ -1,5 +1,5 @@
 ---
-title: 【Redis自学笔记三】Redis的特殊数据类型、事务和乐观锁
+title: 【Redis自学笔记】Redis的特殊数据类型、事务和乐观锁
 date: 2020-07-21 00:16:37
 tags: [数据库,Redis]
 categories: 数据库
@@ -14,6 +14,8 @@ description: Redis的特殊数据类型包括列表、集合、有序集合、�
 127.0.0.1:6379> geoadd city 116.40 39.90 Beijing
 (integer) 1
 ```
+
+<!-- more -->
 
 ## 基本命令
 

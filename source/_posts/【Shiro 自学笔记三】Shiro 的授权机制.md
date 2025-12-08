@@ -1,5 +1,5 @@
 ---
-title: 【Shiro 自学笔记三】Shiro 的授权机制
+title: 【Shiro 自学笔记】Shiro 的授权机制
 date: 2020-07-24 03:31:16
 tags: [后端,安全,Shiro]
 categories: 后端
@@ -7,6 +7,8 @@ description: 本文介绍了 Shiro 的授权机制。
 ---
 
 这一期来了解一下 Shiro 的授权。
+
+<!-- more -->
 
 # 授权的概念
 

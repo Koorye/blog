@@ -1,5 +1,5 @@
 ---
-title: 【Shiro 自学笔记六】Shiro 的默认缓存机制和 Redis 实现缓存
+title: 【Shiro 自学笔记】Shiro 的默认缓存机制和 Redis 实现缓存
 date: 2020-07-24 22:29:06
 tags: [后端,安全,Shiro]
 categories: 后端
@@ -7,6 +7,8 @@ description: 本文介绍了 Shiro 的默认缓存机制和 Redis 实现缓存�
 ---
 
 上一期我们实现了登录验证，然而，每次登录 Shiro 都需要去查询一次数据库，而查询数据库是极其耗费资源的，因此，我们需要引入缓存来减小资源开支。
+
+<!-- more -->
 
 # Shiro 的登录验证机制
 

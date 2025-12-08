@@ -1,13 +1,14 @@
 ---
-title: 【Spring Boot自学笔记一】项目搭建+Hello World+主页配置
+title: 【Spring Boot自学笔记】项目搭建+Hello World+主页配置
 date: 2020-05-05 00:11:29
 tags: [后端,Spring Boot]
 categories: 后端
 description: 本文介绍了Spring Boot的基本概念和项目创建，以及如何实现一个简单的Hello World和设置默认主页。
 ---
 
-# 关于Spring Boot
-Spring Boot是由Pivotal团队提供的全新框架，其设计目的是用来简化新Spring应用的初始搭建以及开发过程。该框架使用了特定的方式来进行配置，从而使开发人员不再需要定义样板化的配置。
+> Spring Boot是由Pivotal团队提供的全新框架，其设计目的是用来简化新Spring应用的初始搭建以及开发过程。该框架使用了特定的方式来进行配置，从而使开发人员不再需要定义样板化的配置。
+
+<!-- more -->
 
 # 创建Spring Boot
 比起创建一个SSM框架的项目，Spring Boot项目的创建极其简单，我们不必再配置大量的xml文件，Spring Boot已经使用大量的自动配置类帮我们解决了这个问题。若要修改部分配置信息，我们只需要在properties文件中添加即可。

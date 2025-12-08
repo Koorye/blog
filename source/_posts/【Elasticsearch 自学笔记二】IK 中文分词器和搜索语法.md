@@ -1,5 +1,5 @@
 ---
-title: 【Elasticsearch 自学笔记二】IK 中文分词器和搜索语法
+title: 【Elasticsearch 自学笔记】IK 中文分词器和搜索语法
 date: 2020-08-06 01:47:15
 tags: [数据库, Elasticsearch]
 categories: 数据库
@@ -7,6 +7,8 @@ description: ES 作为一个搜索引擎，拥有高效且功能齐全搜索算�
 ---
 
 ES 作为一个搜索引擎，拥有高效且功能齐全搜索算法，这一期我们来了解一下其细节。
+
+<!-- more -->
 
 # IK 中文分词器
 

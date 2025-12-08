@@ -1,5 +1,5 @@
 ---
-title: 【Shiro 自学笔记八】Spring Boot 环境下 Shiro 整合 JWT
+title: 【Shiro 自学笔记】Spring Boot 环境下 Shiro 整合 JWT
 date: 2020-07-25 18:03:46
 tags: [后端,安全,Shiro,JWT,SpringBoot]
 categories: 后端
@@ -7,6 +7,8 @@ description: 本文介绍了如何在 Spring Boot 环境下使用 Shiro 整合 J
 ---
 
 这一期我们用 Shiro 整合 JWT。
+
+<!-- more -->
 
 # 自定义 token
 
