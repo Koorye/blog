@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta><title>网络文本数据的清洗策略 - Koorye&#039;s Blog</title><link rel="manifest" href="/blog/manifest.json"><meta name="application-name" content="Koorye的博客"><meta name="msapplication-TileImage" content="/images/favicon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Koorye的博客"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="description" content="本文总结了C4、MassiveText和RefinedWeb三篇论文中关于网络文本数据清洗的策略，包括内容过滤、文本提取、质量过滤、去除重复、文档去重等步骤，以及数据分析结果。"><meta property="og:type" content="blog"><meta property="og:title" content="网络文本数据的清洗策略"><meta property="og:url" content="https://koorye.github.io/blog/2023/10/27/%E7%BD%91%E7%BB%9C%E6%96%87%E6%9C%AC%E6%95%B0%E6%8D%AE%E7%9A%84%E6%B8%85%E6%B4%97%E7%AD%96%E7%95%A5/"><meta property="og:site_name" content="Koorye&#039;s Blog"><meta property="og:description" content="本文总结了C4、MassiveText和RefinedWeb三篇论文中关于网络文本数据清洗的策略，包括内容过滤、文本提取、质量过滤、去除重复、文档去重等步骤，以及数据分析结果。"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://raw.githubusercontent.com/Koorye/my-images/master/img/202310271044416.png"><meta property="og:image" content="https://raw.githubusercontent.com/Koorye/my-images/master/img/202310271131156.png"><meta property="og:image" content="https://raw.githubusercontent.com/Koorye/my-images/master/img/202310271120242.png"><meta property="og:image" content="https://raw.githubusercontent.com/Koorye/my-images/master/img/202310271044416.png"><meta property="og:image" content="https://raw.githubusercontent.com/Koorye/my-images/master/img/202310271057493.png"><meta property="article:published_time" content="2023-10-27T11:47:00.000Z"><meta property="article:modified_time" content="2025-12-08T02:55:37.304Z"><meta property="article:author" content="Koorye"><meta property="article:tag" content="深度学习"><meta property="article:tag" content="数据清洗"><meta property="twitter:card" content="summary"><meta property="twitter:image:src" content="https://raw.githubusercontent.com/Koorye/my-images/master/img/202310271044416.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://koorye.github.io/blog/2023/10/27/%E7%BD%91%E7%BB%9C%E6%96%87%E6%9C%AC%E6%95%B0%E6%8D%AE%E7%9A%84%E6%B8%85%E6%B4%97%E7%AD%96%E7%95%A5/"},"headline":"网络文本数据的清洗策略","image":["https://raw.githubusercontent.com/Koorye/my-images/master/img/202310271044416.png","https://raw.githubusercontent.com/Koorye/my-images/master/img/202310271131156.png","https://raw.githubusercontent.com/Koorye/my-images/master/img/202310271120242.png","https://raw.githubusercontent.com/Koorye/my-images/master/img/202310271044416.png","https://raw.githubusercontent.com/Koorye/my-images/master/img/202310271057493.png"],"datePublished":"2023-10-27T11:47:00.000Z","dateModified":"2025-12-08T02:55:37.304Z","author":{"@type":"Person","name":"Koorye"},"publisher":{"@type":"Organization","name":"Koorye's Blog","logo":{"@type":"ImageObject","url":"https://koorye.github.io/images/favicon.svg"}},"description":"本文总结了C4、MassiveText和RefinedWeb三篇论文中关于网络文本数据清洗的策略，包括内容过滤、文本提取、质量过滤、去除重复、文档去重等步骤，以及数据分析结果。"}</script><link rel="canonical" href="https://koorye.github.io/blog/2023/10/27/%E7%BD%91%E7%BB%9C%E6%96%87%E6%9C%AC%E6%95%B0%E6%8D%AE%E7%9A%84%E6%B8%85%E6%B4%97%E7%AD%96%E7%95%A5/"><link rel="icon" href="/blog/images/favicon.svg"><link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css"><link data-pjax rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.7.0/styles/atom-one-light.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;600&amp;family=Source+Code+Pro"><link data-pjax rel="stylesheet" href="/blog/css/default.css"><style>body>.footer,body>.navbar,body>.section{opacity:0}</style><!--!--><!--!--><!--!--><!--!--><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cookieconsent@3.1.1/build/cookieconsent.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@1.10.0/dist/css/lightgallery.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/justifiedGallery@3.8.1/dist/css/justifiedGallery.min.css"><!--!--><!--!--><!--!--><!--!--><style>.pace{-webkit-pointer-events:none;pointer-events:none;-webkit-user-select:none;-moz-user-select:none;user-select:none}.pace-inactive{display:none}.pace .pace-progress{background:#3273dc;position:fixed;z-index:2000;top:0;right:100%;width:100%;height:2px}</style><script src="https://cdn.jsdelivr.net/npm/pace-js@1.2.4/pace.min.js"></script><!--!--><!--!--><!-- hexo injector head_end start --><script>
+  (function () {
+      function switchTab() {
+          if (!location.hash) {
+            return;
+          }
+
+          const id = '#' + CSS.escape(location.hash.substring(1));
+          const $tabMenu = document.querySelector(`.tabs a[href="${id}"]`);
+          if (!$tabMenu) {
+            return;
+          }
+
+          const $tabMenuContainer = $tabMenu.parentElement.parentElement;
+          Array.from($tabMenuContainer.children).forEach($menu => $menu.classList.remove('is-active'));
+          Array.from($tabMenuContainer.querySelectorAll('a'))
+              .map($menu => document.getElementById($menu.getAttribute("href").substring(1)))
+              .forEach($content => $content.classList.add('is-hidden'));
+
+          if ($tabMenu) {
+              $tabMenu.parentElement.classList.add('is-active');
+          }
+          const $activeTab = document.querySelector(id);
+          if ($activeTab) {
+              $activeTab.classList.remove('is-hidden');
+          }
+      }
+      switchTab();
+      window.addEventListener('hashchange', switchTab, false);
+  })();
+  </script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style></head><body class="is-3-column"><nav class="navbar navbar-main"><div class="container navbar-container"><div class="navbar-brand justify-content-center"><a class="navbar-item navbar-logo" href="/blog/"><img src="/blog/images/favicon.svg" alt="Koorye&#039;s Blog" height="28"></a></div><div class="navbar-menu"><div class="navbar-start"><a class="navbar-item" href="/blog/">首页</a><a class="navbar-item" href="/blog/archives">归档</a><a class="navbar-item" href="/blog/about">关于</a></div><div class="navbar-end"><a class="navbar-item" target="_blank" rel="noopener" title="Download on GitHub" href="https://github.com/ppoffice/hexo-theme-icarus"><i class="fab fa-github"></i></a><a class="navbar-item search" title="搜索" href="javascript:;"><i class="fas fa-search"></i></a></div></div></div></nav><section class="section"><div class="container"><div class="columns"><div class="column order-2 column-main is-8-tablet is-8-desktop is-6-widescreen"><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2023-10-27T11:47:00.000Z" title="2023/10/27 19:47:00">2023-10-27</time>发表</span><span class="level-item"><time dateTime="2025-12-08T02:55:37.304Z" title="2025/12/8 10:55:37">2025-12-08</time>更新</span><span class="level-item"><a class="link-muted" href="/blog/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</a></span><span class="level-item">10 分钟读完 (大约1550个字)</span></div></div><h1 class="title is-3 is-size-4-mobile">网络文本数据的清洗策略</h1><div class="content"><figure>
+<img src="https://raw.githubusercontent.com/Koorye/my-images/master/img/202310271044416.png" alt="image.png">
+<figcaption aria-hidden="true">image.png</figcaption>
+</figure>
+<p>随着大规模预训练模型的发展，网络文本数据成为重要的训练资源。然而，网络数据通常包含大量噪声和低质量内容，直接使用可能影响模型性能。因此，数据清洗成为必要的步骤。</p>
+<p>本文总结了C4、MassiveText和RefinedWeb三篇论文中关于网络文本数据清洗的策略。</p>
+<span id="more"></span>
+<h1 id="c4-2020">C4 (2020)</h1>
+<p><strong>原文</strong>：Exploring the Limits of Transfer Learning with
+a Unified Text-to-Text Transformer（仅关注2.2）、Documenting the English
+Colossal Clean Crawled Corpus</p>
+<p>采用如下步骤对大量网络数据进行清洗： 1. 只保留以标点符号结尾的行 2.
+丢弃少于3个句子的文档，只保留至少5个单词的行 3. 删除包含不良词语的文档
+4. 删除带有javascript词的行 5. 删除带有占位符“lorem ipsum”的文档 6.
+删除包含大括号的文档（这些文档可能是代码） 7. 删除引用标记，如[1] 8.
+删除带有"term of use""privacty policy""cookie policy""uses cookies""use
+of cookies""use cookies"等带有政策声明的行 9.
+如果两个文档出现多于3句话重复，则进行去重，删除其中任一文档</p>
+<p>经过上述步骤，将去除99%的文档。</p>
+<p>经过清洗后，最多的来源是专利、维基百科、新闻、出版物平台等，表明这些网站富含信息量。</p>
+<figure>
+<img src="https://raw.githubusercontent.com/Koorye/my-images/master/img/202310271131156.png" alt="image.png">
+<figcaption aria-hidden="true">image.png</figcaption>
+</figure>
+<h1 id="massivetext-naacl-2021">MassiveText (NAACL 2021)</h1>
+<p><strong>原文</strong>：Scaling Language Models: Methods, Analysis
+&amp; Insights from Training Gopher（仅关注附录A）</p>
+<p>MassiveText的清洗pipeline分为6步： 1.
+<strong>内容过滤</strong>。过滤掉非英语文档 2.
+<strong>文本提取</strong>。从网页中提取文本 3.
+<strong>质量过滤</strong>。删除符合下列任一条件的文档： 1.
+单词数量小于50或大于100000 2. 平均单词长度小于3或大于10 3.
+超过90%行以·号开头 4. 超过30%行以...结尾 5. 至少多于20%的单词不包含字母
+6. 不包含the, be, to, of, and, that, have, with中至少任意2个单词 4.
+<strong>去除重复</strong>。删除符合下列任一条件的文档： 1. 重复行大于30%
+2. 重复段落大于30% 3. 行内重复单词大于20% 4. 段落内重复单词大于20% 5.
+最常出现的2-gram词大于20% 6. 最常出现的3-gram词大于18% 7.
+最常出现的4-gram词大于16% 8. 去重后的5-gram词大于15% 5.
+<strong>文档去重</strong>。采用MD5去掉完全相同的文档，并采用minhash去除相似度大于0.8的文档
+6. <strong>测试集过滤</strong>：去除测试集中的相似文档（不用关心）</p>
+<p><strong>数据分析</strong>：清洗后的数据主要与新闻、维基百科等文档重复，这些内容几乎会被包含在数据集中，而书本这些的长文本则会被舍弃</p>
+<figure>
+<img src="https://raw.githubusercontent.com/Koorye/my-images/master/img/202310271120242.png" alt="image.png|400">
+<figcaption aria-hidden="true">image.png|400</figcaption>
+</figure>
+<h1 id="refinedweb-2023">RefinedWeb (2023)</h1>
+<p><strong>原文</strong>：The RefinedWeb Dataset for Falcon LLM:
+Outperforming Curated Corpora with Web Data, and Web Data Only
+<strong>思想</strong>：经过筛选的少量高质量网络数据也可以达到海量网络数据的效果
+<strong>解决方案</strong>：参考C4和MassiveText，提出了一个完整的网络数据获取的pipeline，称为MDR</p>
+<p>MDR分为3个阶段： 1. <strong>文档准备</strong>： 1.
+URL过滤。过滤掉一些有害的网站（成人、赌博等） 2.
+文本提取。提取出剩余网站的文本内容 3.
+语言识别。对这些文本进行打分，仅保留富含语言信息的文本 2.
+<strong>过滤</strong>： 1.
+去除重复。文档内可能包括重复序列，去除具有过多行、段落、n-gram重复的文档（详见MassiveText部分）
+2. 逐文档过滤。去除总长度、符号、单词比例异常的文档 3.
+逐行校正。去除不需要的内容，如点赞量、导航按钮等： 1.
+去除主要由大写字符组成的行 2. 去除仅由数字字符组成的行 3.
+去除计数器行（如3 likes，赞3) 4. 去除只包含一个单词的行 5.
+去除少于10个单词且有sign-in等单词在开头、或read
+more...等单词在结尾、或items in cart等单词在行内的行 3.
+<strong>去重</strong>： 1.
+模糊去重。采用minhash删除相似的文档，这里删除的策略有很多，如仅删除重复段落本身，也可以删除整个文档
+2.
+精确去重。采用ExactSubStr寻找最长公共子串，如果子串长度&gt;50，则进行去重。同样的，可以仅删除重复段落本身，也可以删除整个文档
+3.
+URL去重。可能是删除某些文档过多的URL下的部分文档？不太理解，这里不用关心</p>
+<figure>
+<img src="https://raw.githubusercontent.com/Koorye/my-images/master/img/202310271044416.png" alt="image.png">
+<figcaption aria-hidden="true">image.png</figcaption>
+</figure>
+<p>经过MDR后，数据量仅为原先的11.67%。</p>
+<p><strong>数据分析</strong>： 1.
+如下左图所示，多数网络文本数据集的文档长度分布在100~1000之间，清洗过程中大量短文本被删除
+2. 富含信息量的平台集中在流行网站、新闻网络、技术博客等</p>
+<figure>
+<img src="https://raw.githubusercontent.com/Koorye/my-images/master/img/202310271057493.png" alt="image.png">
+<figcaption aria-hidden="true">image.png</figcaption>
+</figure>
+<p><strong>一些结论</strong>： 1. 过滤的效果可能和数据源有关，时好时坏
+2. 去重是非常有用的清洗策略</p>
+<h1 id="总结">总结</h1>
+<ol type="1">
+<li>后面核心应该就是清洗数据，即挑选高质量数据，不用关心数据的合成和其他增强方法，毕竟样本太多了</li>
+<li>去重特别有用，建议多关注，而且可以大胆去重。如果两个文档有部分段落重复，直接随机删除其中一个文档，而不要删除重复的段落，还是因为样本太多。C4也只把样本筛选到原先的1%，而我们的目标是把1B筛选3M，可以更大胆</li>
+<li>所有算子应该都只要人工设计就可以，不需要引入模型来辅助，上面的清洗方法几乎都是人工的</li>
+</ol>
+</div><div class="article-licensing box"><div class="licensing-title"><p>网络文本数据的清洗策略</p><p><a href="https://koorye.github.io/blog/2023/10/27/网络文本数据的清洗策略/">https://koorye.github.io/blog/2023/10/27/网络文本数据的清洗策略/</a></p></div><div class="licensing-meta level is-mobile"><div class="level-left"><div class="level-item is-narrow"><div><h6>作者</h6><p>Koorye</p></div></div><div class="level-item is-narrow"><div><h6>发布于</h6><p>2023-10-27</p></div></div><div class="level-item is-narrow"><div><h6>更新于</h6><p>2025-12-08</p></div></div><div class="level-item is-narrow"><div><h6>许可协议</h6><p><a class="icons" rel="noopener" target="_blank" title="Creative Commons" href="https://creativecommons.org/"><i class="icon fab fa-creative-commons"></i></a><a class="icons" rel="noopener" target="_blank" title="Attribution" href="https://creativecommons.org/licenses/by/4.0/"><i class="icon fab fa-creative-commons-by"></i></a><a class="icons" rel="noopener" target="_blank" title="Noncommercial" href="https://creativecommons.org/licenses/by-nc/4.0/"><i class="icon fab fa-creative-commons-nc"></i></a></p></div></div></div></div></div><div class="article-tags is-size-7 mb-4"><span class="mr-2">#</span><a class="link-muted mr-2" rel="tag" href="/blog/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</a><a class="link-muted mr-2" rel="tag" href="/blog/tags/%E6%95%B0%E6%8D%AE%E6%B8%85%E6%B4%97/">数据清洗</a></div><!--!--></article></div><!--!--><nav class="post-navigation mt-4 level is-mobile"><div class="level-start"><a class="article-nav-prev level level-item link-muted" href="/blog/2024/03/01/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E4%B8%8E%E8%BF%81%E7%A7%BB%E5%AD%A6%E4%B9%A0%E5%8F%91%E5%B1%95%E7%BB%BC%E8%BF%B0/"><i class="level-item fas fa-chevron-left"></i><span class="level-item">大模型与迁移学习发展综述</span></a></div><div class="level-end"><a class="article-nav-next level level-item link-muted" href="/blog/2023/10/12/%E7%9F%A2%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93%E7%9A%84%E8%B0%83%E7%A0%94/"><span class="level-item">矢量数据库的调研</span><i class="level-item fas fa-chevron-right"></i></a></div></nav><!--!--></div><div class="column column-left is-4-tablet is-4-desktop is-3-widescreen  order-1"><div class="card widget" data-type="profile"><div class="card-content"><nav class="level"><div class="level-item has-text-centered flex-shrink-1"><div><figure class="image is-128x128 mx-auto mb-2"><img class="avatar is-rounded" src="/blog/images/avatar.png" alt="Koorye"></figure><p class="title is-size-4 is-block" style="line-height:inherit;">Koorye</p><p class="is-size-6 is-block">电子科技大学（UESTC）硕士研究生，研究方向为具身智能和视觉-语言模型</p><p class="is-size-6 is-flex justify-content-center"><i class="fas fa-map-marker-alt mr-1"></i><span>中国·成都</span></p></div></div></nav><nav class="level is-mobile"><div class="level-item has-text-centered is-marginless"><div><p class="heading">文章</p><a href="/blog/archives/"><p class="title">90</p></a></div></div><div class="level-item has-text-centered is-marginless"><div><p class="heading">分类</p><a href="/blog/categories/"><p class="title">10</p></a></div></div><div class="level-item has-text-centered is-marginless"><div><p class="heading">标签</p><a href="/blog/tags/"><p class="title">61</p></a></div></div></nav><div class="level"><a class="level-item button is-primary is-rounded" href="https://github.com/Koorye" target="_blank" rel="me noopener">关注我</a></div><div class="level is-mobile is-multiline"><a class="level-item button is-transparent is-marginless" target="_blank" rel="me noopener" title="Homepage" href="https://koorye.github.io/home"><i class="fas fa-globe"></i></a><a class="level-item button is-transparent is-marginless" target="_blank" rel="me noopener" title="Mail" href="mailto:shihan.wu.koorye@outlook.com"><i class="fas fa-envelope"></i></a><a class="level-item button is-transparent is-marginless" target="_blank" rel="me noopener" title="Github" href="https://github.com/Koorye"><i class="fab fa-github"></i></a><a class="level-item button is-transparent is-marginless" target="_blank" rel="me noopener" title="GoogleScholar" href="https://scholar.google.com/citations?user=7VCaV5EAAAAJ&amp;hl=zh-CN"><i class="fas fa-graduation-cap"></i></a><a class="level-item button is-transparent is-marginless" target="_blank" rel="me noopener" title="DBLP" href="https://dblp.org/pid/132/9517-1"><i class="fas fa-book"></i></a></div></div></div><!--!--><div class="card widget" data-type="categories"><div class="card-content"><div class="menu"><h3 class="menu-label">分类</h3><ul class="menu-list"><li><a class="level is-mobile" href="/blog/categories/%E5%85%B6%E4%BB%96/"><span class="level-start"><span class="level-item">其他</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/blog/categories/%E5%89%8D%E7%AB%AF/"><span class="level-start"><span class="level-item">前端</span></span><span class="level-end"><span class="level-item tag">6</span></span></a></li><li><a class="level is-mobile" href="/blog/categories/%E5%90%8E%E7%AB%AF/"><span class="level-start"><span class="level-item">后端</span></span><span class="level-end"><span class="level-item tag">27</span></span></a></li><li><a class="level is-mobile" href="/blog/categories/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"><span class="level-start"><span class="level-item">数学建模</span></span><span class="level-end"><span class="level-item tag">16</span></span></a></li><li><a class="level is-mobile" href="/blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/"><span class="level-start"><span class="level-item">数据库</span></span><span class="level-end"><span class="level-item tag">10</span></span></a></li><li><a class="level is-mobile" href="/blog/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"><span class="level-start"><span class="level-item">机器学习</span></span><span class="level-end"><span class="level-item tag">8</span></span></a></li><li><a class="level is-mobile" href="/blog/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><span class="level-start"><span class="level-item">深度学习</span></span><span class="level-end"><span class="level-item tag">16</span></span></a></li><li><a class="level is-mobile" href="/blog/categories/%E7%88%AC%E8%99%AB/"><span class="level-start"><span class="level-item">爬虫</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/blog/categories/%E7%BB%98%E5%9B%BE/"><span class="level-start"><span class="level-item">绘图</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/blog/categories/%E8%BF%90%E7%BB%B4/"><span class="level-start"><span class="level-item">运维</span></span><span class="level-end"><span class="level-item tag">3</span></span></a></li></ul></div></div></div><div class="card widget" data-type="recent-posts"><div class="card-content"><h3 class="menu-label">最新文章</h3><article class="media"><div class="media-content"><p class="date"><time dateTime="2024-10-23T02:20:00.000Z">2024-10-23</time></p><p class="title"><a href="/blog/2024/10/23/%E6%8E%A2%E7%B4%A2%E5%9F%BA%E4%BA%8EVLM%E7%9A%84Embodied%20AI%202/">视觉语言大模型驱动的Embodied AI探索</a></p><p class="categories"><a href="/blog/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2024-10-09T01:15:00.000Z">2024-10-09</time></p><p class="title"><a href="/blog/2024/10/09/%E9%9D%A2%E5%90%91%E9%AB%98%E6%95%88%E7%9A%84%E8%A7%86%E8%A7%89%E8%AF%AD%E8%A8%80%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%BE%E8%AE%A1/">面向高效的视觉语言大模型设计</a></p><p class="categories"><a href="/blog/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2024-09-10T01:15:00.000Z">2024-09-10</time></p><p class="title"><a href="/blog/2024/09/10/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%AB%98%E6%95%88%E5%BE%AE%E8%B0%83%E8%B0%83%E7%A0%94/">大模型高效微调调研</a></p><p class="categories"><a href="/blog/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2024-09-10T01:15:00.000Z">2024-09-10</time></p><p class="title"><a href="/blog/2024/09/10/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%BB%91%E7%9B%92%E8%B0%83%E4%BC%98%E6%96%B9%E6%B3%95%E7%9A%84%E8%B0%83%E7%A0%94/">大模型黑盒调优方法的调研</a></p><p class="categories"><a href="/blog/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2024-03-01T11:47:00.000Z">2024-03-01</time></p><p class="title"><a href="/blog/2024/03/01/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E4%B8%8E%E8%BF%81%E7%A7%BB%E5%AD%A6%E4%B9%A0%E5%8F%91%E5%B1%95%E7%BB%BC%E8%BF%B0/">大模型与迁移学习发展综述</a></p><p class="categories"><a href="/blog/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</a></p></div></article></div></div><div class="column-right-shadow is-hidden-widescreen"></div></div><div class="column column-right is-4-tablet is-4-desktop is-3-widescreen is-hidden-touch is-hidden-desktop-only order-3"><div class="card widget" data-type="tags"><div class="card-content"><div class="menu"><h3 class="menu-label">标签</h3><div class="field is-grouped is-grouped-multiline"><div class="control"><a class="tags has-addons" href="/blog/tags/C/"><span class="tag">C</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/CNN/"><span class="tag">CNN</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Docker/"><span class="tag">Docker</span><span class="tag">4</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Elasticsearch/"><span class="tag">Elasticsearch</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Embodied-AI/"><span class="tag">Embodied AI</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/HTML/"><span class="tag">HTML</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Hexo/"><span class="tag">Hexo</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Hibernate/"><span class="tag">Hibernate</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/JPA/"><span class="tag">JPA</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/JWT/"><span class="tag">JWT</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/JavaScript/"><span class="tag">JavaScript</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Keras/"><span class="tag">Keras</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Maven/"><span class="tag">Maven</span><span class="tag">4</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/MyBatis/"><span class="tag">MyBatis</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/MySQL/"><span class="tag">MySQL</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Python/"><span class="tag">Python</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Qt/"><span class="tag">Qt</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/RabbitMQ/"><span class="tag">RabbitMQ</span><span class="tag">4</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Redis/"><span class="tag">Redis</span><span class="tag">6</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Shiro/"><span class="tag">Shiro</span><span class="tag">8</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Spring/"><span class="tag">Spring</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Spring-Boot/"><span class="tag">Spring Boot</span><span class="tag">8</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Spring-Data-JPA/"><span class="tag">Spring Data JPA</span><span class="tag">4</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/SpringBoot/"><span class="tag">SpringBoot</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Tensorflow/"><span class="tag">Tensorflow</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Vim/"><span class="tag">Vim</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Vue/"><span class="tag">Vue</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/WSL/"><span class="tag">WSL</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/ajax/"><span class="tag">ajax</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/jQuery/"><span class="tag">jQuery</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E5%86%B3%E7%AD%96%E6%A0%91/"><span class="tag">决策树</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E5%89%8D%E7%AB%AF/"><span class="tag">前端</span><span class="tag">6</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E5%8D%B7%E7%A7%AF/"><span class="tag">卷积</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E5%90%8E%E7%AB%AF/"><span class="tag">后端</span><span class="tag">27</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E5%9B%BE/"><span class="tag">图</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"><span class="tag">大模型</span><span class="tag">5</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E5%AE%89%E5%85%A8/"><span class="tag">安全</span><span class="tag">8</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E5%B0%8F%E6%A0%B7%E6%9C%AC%E5%AD%A6%E4%B9%A0/"><span class="tag">小样本学习</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E5%BE%AE%E8%B0%83/"><span class="tag">微调</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%95%88%E7%8E%87/"><span class="tag">效率</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"><span class="tag">数学建模</span><span class="tag">16</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/"><span class="tag">数据库</span><span class="tag">10</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%95%B0%E6%8D%AE%E6%B8%85%E6%B4%97/"><span class="tag">数据清洗</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E5%88%86%E6%9E%90/"><span class="tag">时间序列分析</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%9C%80%E4%BC%98%E5%8C%96/"><span class="tag">最优化</span><span class="tag">4</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"><span class="tag">机器学习</span><span class="tag">8</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%A6%82%E7%8E%87%E8%AE%BA/"><span class="tag">概率论</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F/"><span class="tag">正则表达式</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><span class="tag">深度学习</span><span class="tag">16</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E7%88%AC%E8%99%AB/"><span class="tag">爬虫</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B/"><span class="tag">目标检测</span><span class="tag">5</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E8%81%9A%E7%B1%BB/"><span class="tag">聚类</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E8%AF%8D%E4%BA%91/"><span class="tag">词云</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E8%BF%81%E7%A7%BB%E5%AD%A6%E4%B9%A0/"><span class="tag">迁移学习</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E8%BF%90%E7%BB%B4/"><span class="tag">运维</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E8%BF%9E%E6%8E%A5%E6%B1%A0/"><span class="tag">连接池</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E9%99%8D%E7%BB%B4/"><span class="tag">降维</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E9%9A%90%E9%A9%AC%E5%B0%94%E5%8F%AF%E5%A4%AB%E6%A8%A1%E5%9E%8B/"><span class="tag">隐马尔可夫模型</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/"><span class="tag">集成学习</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E9%AB%98%E6%96%AF%E6%B7%B7%E5%90%88%E6%A8%A1%E5%9E%8B/"><span class="tag">高斯混合模型</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E9%BB%91%E7%9B%92/"><span class="tag">黑盒</span><span class="tag">1</span></a></div></div></div></div></div><div class="card widget" data-type="archives"><div class="card-content"><div class="menu"><h3 class="menu-label">归档</h3><ul class="menu-list"><li><a class="level is-mobile" href="/blog/archives/2024/10/"><span class="level-start"><span class="level-item">十月 2024</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2024/09/"><span class="level-start"><span class="level-item">九月 2024</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2024/03/"><span class="level-start"><span class="level-item">三月 2024</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2023/10/"><span class="level-start"><span class="level-item">十月 2023</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2023/09/"><span class="level-start"><span class="level-item">九月 2023</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2023/08/"><span class="level-start"><span class="level-item">八月 2023</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2022/09/"><span class="level-start"><span class="level-item">九月 2022</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2022/08/"><span class="level-start"><span class="level-item">八月 2022</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2022/07/"><span class="level-start"><span class="level-item">七月 2022</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2021/07/"><span class="level-start"><span class="level-item">七月 2021</span></span><span class="level-end"><span class="level-item tag">16</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2021/01/"><span class="level-start"><span class="level-item">一月 2021</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2020/12/"><span class="level-start"><span class="level-item">十二月 2020</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2020/11/"><span class="level-start"><span class="level-item">十一月 2020</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2020/10/"><span class="level-start"><span class="level-item">十月 2020</span></span><span class="level-end"><span class="level-item tag">5</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2020/08/"><span class="level-start"><span class="level-item">八月 2020</span></span><span class="level-end"><span class="level-item tag">3</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2020/07/"><span class="level-start"><span class="level-item">七月 2020</span></span><span class="level-end"><span class="level-item tag">25</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2020/06/"><span class="level-start"><span class="level-item">六月 2020</span></span><span class="level-end"><span class="level-item tag">4</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2020/05/"><span class="level-start"><span class="level-item">五月 2020</span></span><span class="level-end"><span class="level-item tag">9</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2020/04/"><span class="level-start"><span class="level-item">四月 2020</span></span><span class="level-end"><span class="level-item tag">9</span></span></a></li></ul></div></div></div></div></div></div></section><footer class="footer"><div class="container"><div class="level"><div class="level-start"><a class="footer-logo is-block mb-2" href="/blog/"><img src="/blog/images/favicon.svg" alt="Koorye&#039;s Blog" height="28"></a><p class="is-size-7"><span>&copy; 2025 Koorye</span>  Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &amp; <a href="https://github.com/ppoffice/hexo-theme-icarus" target="_blank" rel="noopener">Icarus</a></p><p class="is-size-7">© 2019</p></div><div class="level-end"><div class="field has-addons"><p class="control"><a class="button is-transparent is-large" target="_blank" rel="noopener" title="Creative Commons" href="https://creativecommons.org/"><i class="fab fa-creative-commons"></i></a></p><p class="control"><a class="button is-transparent is-large" target="_blank" rel="noopener" title="Attribution 4.0 International" href="https://creativecommons.org/licenses/by/4.0/"><i class="fab fa-creative-commons-by"></i></a></p><p class="control"><a class="button is-transparent is-large" target="_blank" rel="noopener" title="Download on GitHub" href="https://github.com/ppoffice/hexo-theme-icarus"><i class="fab fa-github"></i></a></p></div></div></div></div></footer><script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/moment@2.22.2/min/moment-with-locales.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js" defer></script><script>moment.locale("zh-cn");</script><script>var IcarusThemeSettings = {
+            article: {
+                highlight: {
+                    clipboard: true,
+                    fold: 'unfolded'
+                }
+            }
+        };</script><script src="/blog/js/column.js"></script><script src="/blog/js/animation.js"></script><a id="back-to-top" title="回到顶端" href="javascript:;"><i class="fas fa-chevron-up"></i></a><script data-pjax src="/blog/js/back_to_top.js" defer></script><!--!--><!--!--><!--!--><script src="https://cdn.jsdelivr.net/npm/cookieconsent@3.1.1/build/cookieconsent.min.js" defer></script><script>window.addEventListener("load", () => {
+      window.cookieconsent.initialise({
+        type: "info",
+        theme: "edgeless",
+        static: false,
+        position: "bottom-left",
+        content: {
+          message: "此网站使用Cookie来改善您的体验。",
+          dismiss: "知道了！",
+          allow: "允许使用Cookie",
+          deny: "拒绝",
+          link: "了解更多",
+          policy: "Cookie政策",
+          href: "https://www.cookiesandyou.com/",
+        },
+        palette: {
+          popup: {
+            background: "#edeff5",
+            text: "#838391"
+          },
+          button: {
+            background: "#4b81e8"
+          },
+        },
+      });
+    });</script><script src="https://cdn.jsdelivr.net/npm/lightgallery@1.10.0/dist/js/lightgallery.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/justifiedGallery@3.8.1/dist/js/jquery.justifiedGallery.min.js" defer></script><script>window.addEventListener("load", () => {
+            if (typeof $.fn.lightGallery === 'function') {
+                $('.article').lightGallery({ selector: '.gallery-item' });
+            }
+            if (typeof $.fn.justifiedGallery === 'function') {
+                if ($('.justified-gallery > p > .gallery-item').length) {
+                    $('.justified-gallery > p > .gallery-item').unwrap();
+                }
+                $('.justified-gallery').justifiedGallery();
+            }
+        });</script><!--!--><!--!--><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/contrib/auto-render.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/contrib/mhchem.min.js" defer></script><script>window.addEventListener("load", function() {
+            document.querySelectorAll('[role="article"] > .content').forEach(function(element) {
+                renderMathInElement(element);
+            });
+        });</script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js"></script><script src="/blog/js/pjax.js"></script><!--!--><!--!--><!--!--><script src="/blog/js/main.js" defer></script><script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.2/dist/mermaid.min.js"></script><div class="searchbox"><div class="searchbox-container"><div class="searchbox-header"><div class="searchbox-input-container"><input class="searchbox-input" type="text" placeholder="想要查找什么..."></div><a class="searchbox-close" href="javascript:;">×</a></div><div class="searchbox-body"></div></div></div><script data-pjax src="/blog/js/insight.js" defer></script><script data-pjax>document.addEventListener('DOMContentLoaded', function () {
+            loadInsight({"contentUrl":"/blog/content.json"}, {"hint":"想要查找什么...","untitled":"(无标题)","posts":"文章","pages":"页面","categories":"分类","tags":"标签"});
+        });</script></body></html>
