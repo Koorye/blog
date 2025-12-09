@@ -876,9 +876,9 @@
       
         <tags>
             
-            <tag> 后端 </tag>
-            
             <tag> Spring Boot </tag>
+            
+            <tag> 后端 </tag>
             
         </tags>
       
@@ -903,9 +903,9 @@
       
         <tags>
             
-            <tag> 降维 </tag>
-            
             <tag> 机器学习 </tag>
+            
+            <tag> 降维 </tag>
             
         </tags>
       
@@ -1092,11 +1092,11 @@
       
         <tags>
             
-            <tag> Spring Boot </tag>
-            
             <tag> 数据库 </tag>
             
             <tag> Elasticsearch </tag>
+            
+            <tag> Spring Boot </tag>
             
         </tags>
       
@@ -1417,9 +1417,9 @@
       
         <tags>
             
-            <tag> 数据库 </tag>
-            
             <tag> Docker </tag>
+            
+            <tag> 数据库 </tag>
             
             <tag> Redis </tag>
             
@@ -1473,9 +1473,9 @@
       
         <tags>
             
-            <tag> Spring Boot </tag>
-            
             <tag> 数据库 </tag>
+            
+            <tag> Spring Boot </tag>
             
             <tag> Redis </tag>
             
@@ -1556,9 +1556,9 @@
       
         <tags>
             
-            <tag> 数据库 </tag>
-            
             <tag> Docker </tag>
+            
+            <tag> 数据库 </tag>
             
             <tag> Redis </tag>
             
@@ -1585,9 +1585,9 @@
       
         <tags>
             
-            <tag> 后端 </tag>
-            
             <tag> Docker </tag>
+            
+            <tag> 后端 </tag>
             
             <tag> RabbitMQ </tag>
             
@@ -1614,9 +1614,9 @@
       
         <tags>
             
-            <tag> 后端 </tag>
-            
             <tag> Spring Boot </tag>
+            
+            <tag> 后端 </tag>
             
             <tag> RabbitMQ </tag>
             
@@ -2083,9 +2083,9 @@
       
         <tags>
             
-            <tag> 后端 </tag>
-            
             <tag> Spring Boot </tag>
+            
+            <tag> 后端 </tag>
             
         </tags>
       
@@ -2110,9 +2110,9 @@
       
         <tags>
             
-            <tag> 后端 </tag>
-            
             <tag> Spring Boot </tag>
+            
+            <tag> 后端 </tag>
             
         </tags>
       
@@ -2137,9 +2137,9 @@
       
         <tags>
             
-            <tag> 后端 </tag>
-            
             <tag> Spring Boot </tag>
+            
+            <tag> 后端 </tag>
             
         </tags>
       
@@ -2164,9 +2164,9 @@
       
         <tags>
             
-            <tag> 后端 </tag>
-            
             <tag> Spring Boot </tag>
+            
+            <tag> 后端 </tag>
             
         </tags>
       
@@ -2193,9 +2193,9 @@
             
             <tag> 后端 </tag>
             
-            <tag> Maven </tag>
-            
             <tag> MyBatis </tag>
+            
+            <tag> Maven </tag>
             
             <tag> Spring </tag>
             
@@ -2257,9 +2257,9 @@
             
             <tag> 后端 </tag>
             
-            <tag> Maven </tag>
-            
             <tag> MyBatis </tag>
+            
+            <tag> Maven </tag>
             
         </tags>
       
@@ -2286,9 +2286,9 @@
             
             <tag> 后端 </tag>
             
-            <tag> Maven </tag>
-            
             <tag> MyBatis </tag>
+            
+            <tag> Maven </tag>
             
         </tags>
       
