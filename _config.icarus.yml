@@ -257,6 +257,9 @@ widgets:
             DBLP:
                 icon: fas fa-book
                 url: https://dblp.org/pid/132/9517-1
+            LinkedIn:
+                icon: fab fa-linkedin
+                url: https://www.linkedin.com/in/shihan-wu-koorye/
             # Facebook:
             #     icon: fab fa-facebook
             #     url: https://facebook.com
