@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta><title>从人类视频中学习机器人动作：人工设计与潜在动作 - Koorye&#039;s Blog</title><link rel="manifest" href="/blog/manifest.json"><meta name="application-name" content="Koorye的博客"><meta name="msapplication-TileImage" content="/images/favicon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Koorye的博客"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="description" content="本文调研了从人类视频中学习机器人动作的最新方法，涵盖了人工设计和潜在动作两大类方法。通过分析这些方法的动机、实现细节和优缺点，我们总结了从人类视频中学习机器人动作的研究现状和未来方向。"><meta property="og:type" content="blog"><meta property="og:title" content="从人类视频中学习机器人动作：人工设计与潜在动作"><meta property="og:url" content="https://koorye.github.io/blog/2025/07/14/%E4%BB%8E%E4%BA%BA%E7%B1%BB%E8%A7%86%E9%A2%91%E4%B8%AD%E5%AD%A6%E4%B9%A0%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%8A%A8%E4%BD%9C%EF%BC%9A%E4%BA%BA%E5%B7%A5%E8%AE%BE%E8%AE%A1%E4%B8%8E%E6%BD%9C%E5%9C%A8%E5%8A%A8%E4%BD%9C/"><meta property="og:site_name" content="Koorye&#039;s Blog"><meta property="og:description" content="本文调研了从人类视频中学习机器人动作的最新方法，涵盖了人工设计和潜在动作两大类方法。通过分析这些方法的动机、实现细节和优缺点，我们总结了从人类视频中学习机器人动作的研究现状和未来方向。"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://s2.loli.net/2025/06/19/y2lVfmCebStEOGN.png"><meta property="og:image" content="https://s2.loli.net/2025/06/21/sI7HP8mlEd3GRM1.png"><meta property="og:image" content="https://s2.loli.net/2025/06/21/sKemPS78gwW6bA2.png"><meta property="og:image" content="https://s2.loli.net/2025/07/08/gcqxFIVQHo65OuT.png"><meta property="og:image" content="https://s2.loli.net/2025/07/08/MUlmBFfXK4G17an.png"><meta property="og:image" content="https://s2.loli.net/2025/07/08/MUlmBFfXK4G17an.png"><meta property="og:image" content="https://s2.loli.net/2025/06/21/ShcE4b6dsnu29GK.png"><meta property="og:image" content="https://s2.loli.net/2025/06/21/ShcE4b6dsnu29GK.png"><meta property="og:image" content="https://s2.loli.net/2025/07/08/Qj3CrWmcDUHV84o.png"><meta property="og:image" content="https://s2.loli.net/2025/07/08/MLrphde5nU8Bj6N.png"><meta property="og:image" content="https://s2.loli.net/2025/06/19/fZuwOraWXcDM7By.png"><meta property="og:image" content="https://s2.loli.net/2025/06/19/fZuwOraWXcDM7By.png"><meta property="og:image" content="https://s2.loli.net/2025/07/08/9guwsDeo56MUcOb.png"><meta property="article:published_time" content="2025-07-13T16:00:00.000Z"><meta property="article:modified_time" content="2026-03-17T08:24:27.919Z"><meta property="article:author" content="Koorye"><meta property="article:tag" content="深度学习"><meta property="article:tag" content="具身智能"><meta property="article:tag" content="世界模型"><meta property="twitter:card" content="summary"><meta property="twitter:image:src" content="https://s2.loli.net/2025/06/19/y2lVfmCebStEOGN.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://koorye.github.io/blog/2025/07/14/%E4%BB%8E%E4%BA%BA%E7%B1%BB%E8%A7%86%E9%A2%91%E4%B8%AD%E5%AD%A6%E4%B9%A0%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%8A%A8%E4%BD%9C%EF%BC%9A%E4%BA%BA%E5%B7%A5%E8%AE%BE%E8%AE%A1%E4%B8%8E%E6%BD%9C%E5%9C%A8%E5%8A%A8%E4%BD%9C/"},"headline":"从人类视频中学习机器人动作：人工设计与潜在动作","image":["https://s2.loli.net/2025/06/19/y2lVfmCebStEOGN.png","https://s2.loli.net/2025/06/21/sI7HP8mlEd3GRM1.png","https://s2.loli.net/2025/06/21/sKemPS78gwW6bA2.png","https://s2.loli.net/2025/07/08/gcqxFIVQHo65OuT.png","https://s2.loli.net/2025/07/08/MUlmBFfXK4G17an.png","https://s2.loli.net/2025/07/08/MUlmBFfXK4G17an.png","https://s2.loli.net/2025/06/21/ShcE4b6dsnu29GK.png","https://s2.loli.net/2025/06/21/ShcE4b6dsnu29GK.png","https://s2.loli.net/2025/07/08/Qj3CrWmcDUHV84o.png","https://s2.loli.net/2025/07/08/MLrphde5nU8Bj6N.png","https://s2.loli.net/2025/06/19/fZuwOraWXcDM7By.png","https://s2.loli.net/2025/06/19/fZuwOraWXcDM7By.png","https://s2.loli.net/2025/07/08/9guwsDeo56MUcOb.png"],"datePublished":"2025-07-13T16:00:00.000Z","dateModified":"2026-03-17T08:24:27.919Z","author":{"@type":"Person","name":"Koorye"},"publisher":{"@type":"Organization","name":"Koorye's Blog","logo":{"@type":"ImageObject","url":"https://koorye.github.io/images/favicon.svg"}},"description":"本文调研了从人类视频中学习机器人动作的最新方法，涵盖了人工设计和潜在动作两大类方法。通过分析这些方法的动机、实现细节和优缺点，我们总结了从人类视频中学习机器人动作的研究现状和未来方向。"}</script><link rel="canonical" href="https://koorye.github.io/blog/2025/07/14/%E4%BB%8E%E4%BA%BA%E7%B1%BB%E8%A7%86%E9%A2%91%E4%B8%AD%E5%AD%A6%E4%B9%A0%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%8A%A8%E4%BD%9C%EF%BC%9A%E4%BA%BA%E5%B7%A5%E8%AE%BE%E8%AE%A1%E4%B8%8E%E6%BD%9C%E5%9C%A8%E5%8A%A8%E4%BD%9C/"><link rel="icon" href="/blog/images/favicon.svg"><link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css"><link data-pjax rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.7.0/styles/atom-one-light.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;600&amp;family=Source+Code+Pro"><link data-pjax rel="stylesheet" href="/blog/css/default.css"><style>body>.footer,body>.navbar,body>.section{opacity:0}</style><!--!--><!--!--><!--!--><!--!--><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cookieconsent@3.1.1/build/cookieconsent.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@1.10.0/dist/css/lightgallery.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/justifiedGallery@3.8.1/dist/css/justifiedGallery.min.css"><!--!--><!--!--><!--!--><!--!--><style>.pace{-webkit-pointer-events:none;pointer-events:none;-webkit-user-select:none;-moz-user-select:none;user-select:none}.pace-inactive{display:none}.pace .pace-progress{background:#3273dc;position:fixed;z-index:2000;top:0;right:100%;width:100%;height:2px}</style><script src="https://cdn.jsdelivr.net/npm/pace-js@1.2.4/pace.min.js"></script><!--!--><!--!--><!-- hexo injector head_end start --><script>
+  (function () {
+      function switchTab() {
+          if (!location.hash) {
+            return;
+          }
+
+          const id = '#' + CSS.escape(location.hash.substring(1));
+          const $tabMenu = document.querySelector(`.tabs a[href="${id}"]`);
+          if (!$tabMenu) {
+            return;
+          }
+
+          const $tabMenuContainer = $tabMenu.parentElement.parentElement;
+          Array.from($tabMenuContainer.children).forEach($menu => $menu.classList.remove('is-active'));
+          Array.from($tabMenuContainer.querySelectorAll('a'))
+              .map($menu => document.getElementById($menu.getAttribute("href").substring(1)))
+              .forEach($content => $content.classList.add('is-hidden'));
+
+          if ($tabMenu) {
+              $tabMenu.parentElement.classList.add('is-active');
+          }
+          const $activeTab = document.querySelector(id);
+          if ($activeTab) {
+              $activeTab.classList.remove('is-hidden');
+          }
+      }
+      switchTab();
+      window.addEventListener('hashchange', switchTab, false);
+  })();
+  </script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style></head><body class="is-3-column"><nav class="navbar navbar-main"><div class="container navbar-container"><div class="navbar-brand justify-content-center"><a class="navbar-item navbar-logo" href="/blog/"><img src="/blog/images/favicon.svg" alt="Koorye&#039;s Blog" height="28"></a></div><div class="navbar-menu"><div class="navbar-start"><a class="navbar-item" href="/blog/">首页</a><a class="navbar-item" href="/blog/archives">归档</a><a class="navbar-item" href="/blog/about">关于</a></div><div class="navbar-end"><a class="navbar-item search" title="搜索" href="javascript:;"><i class="fas fa-search"></i></a></div></div></div></nav><section class="section"><div class="container"><div class="columns"><div class="column order-2 column-main is-8-tablet is-8-desktop is-6-widescreen"><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2025-07-13T16:00:00.000Z" title="2025/7/14 00:00:00">2025-07-14</time>发表</span><span class="level-item"><time dateTime="2026-03-17T08:24:27.919Z" title="2026/3/17 16:24:27">2026-03-17</time>更新</span><span class="level-item"><a class="link-muted" href="/blog/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</a></span><span class="level-item">12 分钟读完 (大约1780个字)</span></div></div><h1 class="title is-3 is-size-4-mobile">从人类视频中学习机器人动作：人工设计与潜在动作</h1><div class="content"><ol type="1">
+<li>机器人策略的学习依赖大量机器人动作数据，而机器人数据收集成本极高</li>
+<li>另一方面，人类动作视频中存在大量与机器人操作相似的规律</li>
+<li>如何从人类视频中提供迁移到机器人的通用动作信息，成为重要问题</li>
+</ol>
+<h3 id="人工设计阶段">人工设计阶段</h3>
+<h3 id="人工设计图像编辑">人工设计：图像编辑</h3>
+<p><img src="https://s2.loli.net/2025/06/19/y2lVfmCebStEOGN.png" alt="LuciBot|1000">
+LuciBot通过密集的检测、分割、跟踪等方法，得到人手和操作物体的位置和运动轨迹，之后通过图像编辑将人手替换为机械臂，从而迁移到机器人数据</p>
+<p>这种方法往往<strong>针对特定任务</strong>，且生成的视频不一定符合<strong>物理规律</strong></p>
+<span id="more"></span>
+<h3 id="人工设计中间表示">人工设计：中间表示</h3>
+<p><img src="https://s2.loli.net/2025/06/21/sI7HP8mlEd3GRM1.png" alt="Track2Act|1000"> ATM/Track2Act/General
+Flow等方法提出了一种中间表示：点跟踪轨迹/任务流，即视频中任务目标上随机点的运动轨迹，模型学习预测该轨迹之后预测动作</p>
+<p>人工设计表示缺乏<strong>3D</strong>、<strong>手部姿势</strong>等信息，不可能面面俱到</p>
+<h3 id="潜在动作">潜在动作</h3>
+<p>人工设计存在各种缺陷，而潜在动作有希望学到与动作有关的各种规律，因此最近成为研究重点。<strong>为什么需要潜在动作</strong>？</p>
+<ol type="1">
+<li><strong>学习跨不同环境、任务、智能体的动作表示能力</strong>。人工设计的方法不一定满足所有场景，如2D视频中难以标注3D空间信息，也难以满足形状各异的机器人</li>
+<li><strong>人工设计和标注问题</strong>。为特定任务设计特定监督需要大量成本，另外自动化标注也需要成本，且可能存在误差</li>
+<li><strong>学习更潜在规律的潜力</strong>。人工设计难以表示深层规律，如机械臂与物体的最佳相对角度和位置关系，物体操作的有关物体属性等，这些规律有可能在潜在动作中学到</li>
+</ol>
+<h4 id="latent-action-pretraining-from-videos-iclr-24微软nvidiaallen-ai">Latent
+Action Pretraining from Videos (ICLR 24，微软/NVIDIA/Allen AI)</h4>
+<figure>
+<img src="https://s2.loli.net/2025/06/21/sKemPS78gwW6bA2.png" alt="LAPA|1000">
+<figcaption aria-hidden="true">LAPA|1000</figcaption>
+</figure>
+<p>LAPA学习视频前后帧间的潜在关系作为潜在动作，具体步骤： 1.
+<strong>学习人类视频潜在编码</strong>。设计一个VQ-VAE，encoder根据视频前后帧编码latent
+code，decoder依靠latent code预测未来帧 2.
+<strong>预测潜在编码</strong>。VLM接收图像观察和文本，预测latent code 3.
+<strong>预测动作</strong>。添加动作头，在机器人动作数据上微调，预测action</p>
+<h4 id="como-learning-continuous-latent-motion-from-internet-videos-for-scalable-robot-learning-25-上海ai-lab">CoMo:
+Learning Continuous Latent Motion from Internet Videos for Scalable
+Robot Learning (25, 上海AI Lab)</h4>
+<figure>
+<img src="https://s2.loli.net/2025/07/08/gcqxFIVQHo65OuT.png" alt="CoMo|1000">
+<figcaption aria-hidden="true">CoMo|1000</figcaption>
+</figure>
+<p><strong>核心</strong>：从<strong>帧间特征差异</strong>中显式学习<strong>连续</strong>的潜在动作</p>
+<h4 id="clam-continuous-latent-action-models-for-robot-learning-from-unlabeled-demonstrations-25-usc">CLAM:
+Continuous Latent Action Models for Robot Learning from Unlabeled
+Demonstrations (25, USC)</h4>
+<figure>
+<img src="https://s2.loli.net/2025/07/08/MUlmBFfXK4G17an.png" alt="CLAM|1400">
+<figcaption aria-hidden="true">CLAM|1400</figcaption>
+</figure>
+<p><strong>核心</strong>：学习<strong>动作相关</strong>的<strong>连续</strong>动作表示，利用大量<strong>非专家轨迹</strong>学习动作</p>
+<figure>
+<img src="https://s2.loli.net/2025/07/08/MUlmBFfXK4G17an.png" alt="CLAM|1400">
+<figcaption aria-hidden="true">CLAM|1400</figcaption>
+</figure>
+<ol type="1">
+<li><strong>从非专家标注数据中学习</strong>。给定有标注的非专家轨迹（可以是随机运动），编码器学习连续的latent
+action，FDM/动作解码器基于latent
+action预测未来帧和动作（如果有标注）</li>
+<li><strong>从无标注专家数据中学习</strong>。为无标注专家轨迹打上latent
+action标签，学习预测latent
+action的policy，通过非专家轨迹上训练的动作解码器得到动作</li>
+</ol>
+<h4 id="univla-learning-to-act-anywhere-with-task-centric-latent-actions-rss-25opendrivelabagibot">UniVLA:
+Learning to Act Anywhere with Task-centric Latent Actions (RSS
+25，OpenDriveLab/AgiBot)</h4>
+<figure>
+<img src="https://s2.loli.net/2025/06/21/ShcE4b6dsnu29GK.png" alt="UniVLA|1200">
+<figcaption aria-hidden="true">UniVLA|1200</figcaption>
+</figure>
+<p><strong>问题</strong>：视频中相机抖动、背景干扰等噪声淹没任务关键动态，LAPA虽尝试学习潜在动作，但未解耦任务相关/无关动态</p>
+<p><strong>核心</strong>：<strong>以任务为中心</strong>的潜在动作学习</p>
+<figure>
+<img src="https://s2.loli.net/2025/06/21/ShcE4b6dsnu29GK.png" alt="UniVLA|1200">
+<figcaption aria-hidden="true">UniVLA|1200</figcaption>
+</figure>
+<ol type="1">
+<li><strong>任务无关表征学习</strong>。语言指令与任务无关token共同编码为latent，latent与语言指令一起预测未来帧。由于任务指令与任务的强相关性和任务无关token的有限容量，后者会倾向于学习跨任务不变的通用表征</li>
+<li><strong>任务特定表征学习</strong>。冻结任务无关token，加入新的可学习token，与任务无关token共同编码为latent
+action之后用于预测未来帧，这样可学习token专注于学习任务相关信息</li>
+</ol>
+<figure>
+<img src="https://s2.loli.net/2025/07/08/Qj3CrWmcDUHV84o.png" alt="UniVLA|1000">
+<figcaption aria-hidden="true">UniVLA|1000</figcaption>
+</figure>
+<p><strong>预测动作</strong>。下游policy学习预测任务相关latent
+action，预测的latent
+action与图像embedding一起通过交叉注意力预测action</p>
+<h3 id="潜在动作的下游应用">潜在动作的下游应用</h3>
+<h4 id="moto-latent-motion-token-as-the-bridging-language-for-learning-robot-manipulation-from-videos-25-tencentberkeley">Moto:
+Latent Motion Token as the Bridging Language for Learning Robot
+Manipulation from Videos (25, Tencent/Berkeley)</h4>
+<figure>
+<img src="https://s2.loli.net/2025/07/08/MLrphde5nU8Bj6N.png" alt="Moto|1200">
+<figcaption aria-hidden="true">Moto|1200</figcaption>
+</figure>
+<p>潜在动作用于中间监督，模型先预测latent action，再预测动作。latent
+action是更紧凑和通用的表示，因此可以作为到最终动作之前的过渡</p>
+<h4 id="dreamgen-unlocking-generalization-in-robot-learning-through-neural-trajectories-25-nvidiaucsdcaltech">DreamGen:
+Unlocking Generalization in Robot Learning through Neural Trajectories
+(25, NVIDIA/UCSD/Caltech)</h4>
+<figure>
+<img src="https://s2.loli.net/2025/06/19/fZuwOraWXcDM7By.png" alt="DreamGen|800">
+<figcaption aria-hidden="true">DreamGen|800</figcaption>
+</figure>
+<p>潜在动作用于数据标注</p>
+<figure>
+<img src="https://s2.loli.net/2025/06/19/fZuwOraWXcDM7By.png" alt="DreamGen|800">
+<figcaption aria-hidden="true">DreamGen|800</figcaption>
+</figure>
+<ol type="1">
+<li>通过世界模型生成机器人操作视频</li>
+<li>通过LAPA为相邻帧间生成伪动作标签</li>
+<li>生成视频+伪标签与真机数据一起联合训练下游policy</li>
+</ol>
+<h4 id="unified-video-action-model-25-stanford">Unified Video Action
+Model (25, Stanford)</h4>
+<figure>
+<img src="https://s2.loli.net/2025/07/08/9guwsDeo56MUcOb.png" alt="UVAM|1000">
+<figcaption aria-hidden="true">UVAM|1000</figcaption>
+</figure>
+<p>潜在动作用于学习世界模型。latent不仅可以编码视频，也可以编码动作，最终实现未来视频和动作的协同预测</p>
+<h3 id="总结">总结</h3>
+<table>
+<thead>
+<tr>
+<th>​<strong>​类别​</strong>​</th>
+<th>​<strong>​代表工作​</strong>​</th>
+<th>​<strong>​核心思想​</strong>​</th>
+<th>​<strong>​关键特点​</strong>​</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>​<strong>​人工设计​</strong>​</td>
+<td>LuciBot</td>
+<td>视频编辑</td>
+<td>⚠️ 特定任务｜物理不合理</td>
+</tr>
+<tr>
+<td></td>
+<td>Track2Act</td>
+<td>点轨迹作为动作</td>
+<td>⚠️ 缺失3D信息｜依赖标注</td>
+</tr>
+<tr>
+<td>​<strong>​潜在动作​</strong>​</td>
+<td>LAPA</td>
+<td>学习帧间变化</td>
+<td>🔄 跨域迁移｜细节不足</td>
+</tr>
+<tr>
+<td></td>
+<td>CoMo</td>
+<td>​<strong>​连续向量​</strong>​编码运动差异</td>
+<td>✅ 精细动作｜连续控制</td>
+</tr>
+<tr>
+<td></td>
+<td>UniVLA</td>
+<td>分离​<strong>​任务相关/无关​</strong>​动态</td>
+<td>✅ 抗干扰｜强泛化</td>
+</tr>
+<tr>
+<td></td>
+<td>CLAM</td>
+<td><strong>​非专家数据​</strong>​学习动作</td>
+<td>✅ 降低标注依赖</td>
+</tr>
+<tr>
+<td>​<strong>​应用扩展​</strong>​</td>
+<td>DreamGen</td>
+<td>生成视频+伪动作标签</td>
+<td>💡 扩增数据｜成本低</td>
+</tr>
+<tr>
+<td></td>
+<td>UVAM</td>
+<td>统一预测未来帧+动作</td>
+<td>💡 支持长时序规划</td>
+</tr>
+</tbody>
+</table>
+<h3 id="人工设计-vs-潜在动作">人工设计 vs 潜在动作</h3>
+<table>
+<colgroup>
+<col style="width: 9%">
+<col style="width: 13%">
+<col style="width: 21%">
+<col style="width: 29%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th>方法</th>
+<th>思想</th>
+<th>表示方式</th>
+<th>完备性</th>
+<th>泛化性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人工设计</td>
+<td>人工定义表示</td>
+<td>轨迹、光流等</td>
+<td>缺失3D、物理等信息</td>
+<td>局限于特定任务和智能体</td>
+</tr>
+<tr>
+<td>潜在动作</td>
+<td>可学习的表示</td>
+<td>离散Token或连续向量</td>
+<td>自主学习物理属性等深层规律</td>
+<td>可在不同智能体、环境间泛化</td>
+</tr>
+</tbody>
+</table>
+</div><div class="article-licensing box"><div class="licensing-title"><p>从人类视频中学习机器人动作：人工设计与潜在动作</p><p><a href="https://koorye.github.io/blog/2025/07/14/从人类视频中学习机器人动作：人工设计与潜在动作/">https://koorye.github.io/blog/2025/07/14/从人类视频中学习机器人动作：人工设计与潜在动作/</a></p></div><div class="licensing-meta level is-mobile"><div class="level-left"><div class="level-item is-narrow"><div><h6>作者</h6><p>Koorye</p></div></div><div class="level-item is-narrow"><div><h6>发布于</h6><p>2025-07-14</p></div></div><div class="level-item is-narrow"><div><h6>更新于</h6><p>2026-03-17</p></div></div><div class="level-item is-narrow"><div><h6>许可协议</h6><p><a class="icons" rel="noopener" target="_blank" title="Creative Commons" href="https://creativecommons.org/"><i class="icon fab fa-creative-commons"></i></a><a class="icons" rel="noopener" target="_blank" title="Attribution" href="https://creativecommons.org/licenses/by/4.0/"><i class="icon fab fa-creative-commons-by"></i></a><a class="icons" rel="noopener" target="_blank" title="Noncommercial" href="https://creativecommons.org/licenses/by-nc/4.0/"><i class="icon fab fa-creative-commons-nc"></i></a></p></div></div></div></div></div><div class="article-tags is-size-7 mb-4"><span class="mr-2">#</span><a class="link-muted mr-2" rel="tag" href="/blog/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</a><a class="link-muted mr-2" rel="tag" href="/blog/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/">具身智能</a><a class="link-muted mr-2" rel="tag" href="/blog/tags/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B/">世界模型</a></div><!--!--></article></div><!--!--><nav class="post-navigation mt-4 level is-mobile"><div class="level-start"><a class="article-nav-prev level level-item link-muted" href="/blog/2025/07/24/%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BD%A8%E8%BF%B9%E7%9A%84%E8%AF%84%E4%BB%B7%E6%8C%87%E6%A0%87%E8%B0%83%E7%A0%94/"><i class="level-item fas fa-chevron-left"></i><span class="level-item">机器人轨迹的评价指标</span></a></div><div class="level-end"><a class="article-nav-next level level-item link-muted" href="/blog/2025/07/03/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E7%9B%B8%E5%85%B3%E7%9A%84%E6%96%B0%E9%A2%96%E6%95%B0%E6%8D%AE%E9%9B%86%E8%B0%83%E7%A0%94/"><span class="level-item">具身智能相关的最新数据集调研</span><i class="level-item fas fa-chevron-right"></i></a></div></nav><!--!--></div><div class="column column-left is-4-tablet is-4-desktop is-3-widescreen  order-1"><div class="card widget" data-type="profile"><div class="card-content"><nav class="level"><div class="level-item has-text-centered flex-shrink-1"><div><figure class="image is-128x128 mx-auto mb-2"><img class="avatar is-rounded" src="/blog/images/avatar.png" alt="Koorye"></figure><p class="title is-size-4 is-block" style="line-height:inherit;">Koorye</p><p class="is-size-6 is-block">电子科技大学（UESTC）硕士研究生，研究方向为具身智能和视觉-语言模型</p><p class="is-size-6 is-flex justify-content-center"><i class="fas fa-map-marker-alt mr-1"></i><span>中国·成都</span></p></div></div></nav><nav class="level is-mobile"><div class="level-item has-text-centered is-marginless"><div><p class="heading">文章</p><a href="/blog/archives/"><p class="title">94</p></a></div></div><div class="level-item has-text-centered is-marginless"><div><p class="heading">分类</p><a href="/blog/categories/"><p class="title">10</p></a></div></div><div class="level-item has-text-centered is-marginless"><div><p class="heading">标签</p><a href="/blog/tags/"><p class="title">64</p></a></div></div></nav><div class="level"><a class="level-item button is-primary is-rounded" href="https://github.com/Koorye" target="_blank" rel="me noopener">关注我</a></div><div class="level is-mobile is-multiline"><a class="level-item button is-transparent is-marginless" target="_blank" rel="me noopener" title="Homepage" href="https://koorye.github.io/home"><i class="fas fa-globe"></i></a><a class="level-item button is-transparent is-marginless" target="_blank" rel="me noopener" title="Mail" href="mailto:shihan.wu.koorye@outlook.com"><i class="fas fa-envelope"></i></a><a class="level-item button is-transparent is-marginless" target="_blank" rel="me noopener" title="Github" href="https://github.com/Koorye"><i class="fab fa-github"></i></a><a class="level-item button is-transparent is-marginless" target="_blank" rel="me noopener" title="GoogleScholar" href="https://scholar.google.com/citations?user=7VCaV5EAAAAJ&amp;hl=zh-CN"><i class="fas fa-graduation-cap"></i></a><a class="level-item button is-transparent is-marginless" target="_blank" rel="me noopener" title="DBLP" href="https://dblp.org/pid/132/9517-1"><i class="fas fa-book"></i></a><a class="level-item button is-transparent is-marginless" target="_blank" rel="me noopener" title="LinkedIn" href="https://www.linkedin.com/in/shihan-wu-koorye/"><i class="fab fa-linkedin"></i></a></div></div></div><!--!--><div class="card widget" data-type="categories"><div class="card-content"><div class="menu"><h3 class="menu-label">分类</h3><ul class="menu-list"><li><a class="level is-mobile" href="/blog/categories/%E5%85%B6%E4%BB%96/"><span class="level-start"><span class="level-item">其他</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/blog/categories/%E5%89%8D%E7%AB%AF/"><span class="level-start"><span class="level-item">前端</span></span><span class="level-end"><span class="level-item tag">6</span></span></a></li><li><a class="level is-mobile" href="/blog/categories/%E5%90%8E%E7%AB%AF/"><span class="level-start"><span class="level-item">后端</span></span><span class="level-end"><span class="level-item tag">27</span></span></a></li><li><a class="level is-mobile" href="/blog/categories/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"><span class="level-start"><span class="level-item">数学建模</span></span><span class="level-end"><span class="level-item tag">16</span></span></a></li><li><a class="level is-mobile" href="/blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/"><span class="level-start"><span class="level-item">数据库</span></span><span class="level-end"><span class="level-item tag">10</span></span></a></li><li><a class="level is-mobile" href="/blog/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"><span class="level-start"><span class="level-item">机器学习</span></span><span class="level-end"><span class="level-item tag">8</span></span></a></li><li><a class="level is-mobile" href="/blog/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><span class="level-start"><span class="level-item">深度学习</span></span><span class="level-end"><span class="level-item tag">20</span></span></a></li><li><a class="level is-mobile" href="/blog/categories/%E7%88%AC%E8%99%AB/"><span class="level-start"><span class="level-item">爬虫</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/blog/categories/%E7%BB%98%E5%9B%BE/"><span class="level-start"><span class="level-item">绘图</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/blog/categories/%E8%BF%90%E7%BB%B4/"><span class="level-start"><span class="level-item">运维</span></span><span class="level-end"><span class="level-item tag">3</span></span></a></li></ul></div></div></div><div class="card widget" data-type="recent-posts"><div class="card-content"><h3 class="menu-label">最新文章</h3><article class="media"><div class="media-content"><p class="date"><time dateTime="2025-11-06T16:00:00.000Z">2025-11-07</time></p><p class="title"><a href="/blog/2025/11/07/Latent%20Action%E8%B0%83%E7%A0%94/">Latent Action调研</a></p><p class="categories"><a href="/blog/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2025-07-23T16:00:00.000Z">2025-07-24</time></p><p class="title"><a href="/blog/2025/07/24/%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BD%A8%E8%BF%B9%E7%9A%84%E8%AF%84%E4%BB%B7%E6%8C%87%E6%A0%87%E8%B0%83%E7%A0%94/">机器人轨迹的评价指标</a></p><p class="categories"><a href="/blog/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2025-07-13T16:00:00.000Z">2025-07-14</time></p><p class="title"><a href="/blog/2025/07/14/%E4%BB%8E%E4%BA%BA%E7%B1%BB%E8%A7%86%E9%A2%91%E4%B8%AD%E5%AD%A6%E4%B9%A0%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%8A%A8%E4%BD%9C%EF%BC%9A%E4%BA%BA%E5%B7%A5%E8%AE%BE%E8%AE%A1%E4%B8%8E%E6%BD%9C%E5%9C%A8%E5%8A%A8%E4%BD%9C/">从人类视频中学习机器人动作：人工设计与潜在动作</a></p><p class="categories"><a href="/blog/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2025-07-02T16:00:00.000Z">2025-07-03</time></p><p class="title"><a href="/blog/2025/07/03/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E7%9B%B8%E5%85%B3%E7%9A%84%E6%96%B0%E9%A2%96%E6%95%B0%E6%8D%AE%E9%9B%86%E8%B0%83%E7%A0%94/">具身智能相关的最新数据集调研</a></p><p class="categories"><a href="/blog/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2024-10-23T02:20:00.000Z">2024-10-23</time></p><p class="title"><a href="/blog/2024/10/23/%E6%8E%A2%E7%B4%A2%E5%9F%BA%E4%BA%8EVLM%E7%9A%84Embodied%20AI%202/">视觉语言大模型驱动的Embodied AI探索</a></p><p class="categories"><a href="/blog/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</a></p></div></article></div></div><div class="column-right-shadow is-hidden-widescreen"></div></div><div class="column column-right is-4-tablet is-4-desktop is-3-widescreen is-hidden-touch is-hidden-desktop-only order-3"><div class="card widget" data-type="tags"><div class="card-content"><div class="menu"><h3 class="menu-label">标签</h3><div class="field is-grouped is-grouped-multiline"><div class="control"><a class="tags has-addons" href="/blog/tags/C/"><span class="tag">C</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/CNN/"><span class="tag">CNN</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Docker/"><span class="tag">Docker</span><span class="tag">4</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Elasticsearch/"><span class="tag">Elasticsearch</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Embodied-AI/"><span class="tag">Embodied AI</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/HTML/"><span class="tag">HTML</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Hexo/"><span class="tag">Hexo</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Hibernate/"><span class="tag">Hibernate</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/JPA/"><span class="tag">JPA</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/JWT/"><span class="tag">JWT</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/JavaScript/"><span class="tag">JavaScript</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Keras/"><span class="tag">Keras</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Maven/"><span class="tag">Maven</span><span class="tag">4</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/MyBatis/"><span class="tag">MyBatis</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/MySQL/"><span class="tag">MySQL</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Python/"><span class="tag">Python</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Qt/"><span class="tag">Qt</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/RabbitMQ/"><span class="tag">RabbitMQ</span><span class="tag">4</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Redis/"><span class="tag">Redis</span><span class="tag">6</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Shiro/"><span class="tag">Shiro</span><span class="tag">8</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Spring/"><span class="tag">Spring</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Spring-Boot/"><span class="tag">Spring Boot</span><span class="tag">8</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Spring-Data-JPA/"><span class="tag">Spring Data JPA</span><span class="tag">4</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/SpringBoot/"><span class="tag">SpringBoot</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Tensorflow/"><span class="tag">Tensorflow</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Vim/"><span class="tag">Vim</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/Vue/"><span class="tag">Vue</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/WSL/"><span class="tag">WSL</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/ajax/"><span class="tag">ajax</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/jQuery/"><span class="tag">jQuery</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B/"><span class="tag">世界模型</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><span class="tag">具身智能</span><span class="tag">4</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E5%86%B3%E7%AD%96%E6%A0%91/"><span class="tag">决策树</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E5%89%8D%E7%AB%AF/"><span class="tag">前端</span><span class="tag">6</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E5%8D%B7%E7%A7%AF/"><span class="tag">卷积</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E5%90%8E%E7%AB%AF/"><span class="tag">后端</span><span class="tag">27</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E5%9B%BE/"><span class="tag">图</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"><span class="tag">大模型</span><span class="tag">5</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E5%AE%89%E5%85%A8/"><span class="tag">安全</span><span class="tag">8</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E5%B0%8F%E6%A0%B7%E6%9C%AC%E5%AD%A6%E4%B9%A0/"><span class="tag">小样本学习</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E5%BE%AE%E8%B0%83/"><span class="tag">微调</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%95%88%E7%8E%87/"><span class="tag">效率</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"><span class="tag">数学建模</span><span class="tag">16</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/"><span class="tag">数据库</span><span class="tag">10</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%95%B0%E6%8D%AE%E6%B8%85%E6%B4%97/"><span class="tag">数据清洗</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%95%B0%E6%8D%AE%E9%9B%86/"><span class="tag">数据集</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E5%88%86%E6%9E%90/"><span class="tag">时间序列分析</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%9C%80%E4%BC%98%E5%8C%96/"><span class="tag">最优化</span><span class="tag">4</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"><span class="tag">机器学习</span><span class="tag">8</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%A6%82%E7%8E%87%E8%AE%BA/"><span class="tag">概率论</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F/"><span class="tag">正则表达式</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><span class="tag">深度学习</span><span class="tag">20</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E7%88%AC%E8%99%AB/"><span class="tag">爬虫</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B/"><span class="tag">目标检测</span><span class="tag">5</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E8%81%9A%E7%B1%BB/"><span class="tag">聚类</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E8%AF%8D%E4%BA%91/"><span class="tag">词云</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E8%BF%81%E7%A7%BB%E5%AD%A6%E4%B9%A0/"><span class="tag">迁移学习</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E8%BF%90%E7%BB%B4/"><span class="tag">运维</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E8%BF%9E%E6%8E%A5%E6%B1%A0/"><span class="tag">连接池</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E9%99%8D%E7%BB%B4/"><span class="tag">降维</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E9%9A%90%E9%A9%AC%E5%B0%94%E5%8F%AF%E5%A4%AB%E6%A8%A1%E5%9E%8B/"><span class="tag">隐马尔可夫模型</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/"><span class="tag">集成学习</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E9%AB%98%E6%96%AF%E6%B7%B7%E5%90%88%E6%A8%A1%E5%9E%8B/"><span class="tag">高斯混合模型</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/tags/%E9%BB%91%E7%9B%92/"><span class="tag">黑盒</span><span class="tag">1</span></a></div></div></div></div></div><div class="card widget" data-type="archives"><div class="card-content"><div class="menu"><h3 class="menu-label">归档</h3><ul class="menu-list"><li><a class="level is-mobile" href="/blog/archives/2025/11/"><span class="level-start"><span class="level-item">十一月 2025</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2025/07/"><span class="level-start"><span class="level-item">七月 2025</span></span><span class="level-end"><span class="level-item tag">3</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2024/10/"><span class="level-start"><span class="level-item">十月 2024</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2024/09/"><span class="level-start"><span class="level-item">九月 2024</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2024/03/"><span class="level-start"><span class="level-item">三月 2024</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2023/10/"><span class="level-start"><span class="level-item">十月 2023</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2023/09/"><span class="level-start"><span class="level-item">九月 2023</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2023/08/"><span class="level-start"><span class="level-item">八月 2023</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2022/09/"><span class="level-start"><span class="level-item">九月 2022</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2022/08/"><span class="level-start"><span class="level-item">八月 2022</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2022/07/"><span class="level-start"><span class="level-item">七月 2022</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2021/07/"><span class="level-start"><span class="level-item">七月 2021</span></span><span class="level-end"><span class="level-item tag">16</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2021/01/"><span class="level-start"><span class="level-item">一月 2021</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2020/12/"><span class="level-start"><span class="level-item">十二月 2020</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2020/11/"><span class="level-start"><span class="level-item">十一月 2020</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2020/10/"><span class="level-start"><span class="level-item">十月 2020</span></span><span class="level-end"><span class="level-item tag">5</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2020/08/"><span class="level-start"><span class="level-item">八月 2020</span></span><span class="level-end"><span class="level-item tag">3</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2020/07/"><span class="level-start"><span class="level-item">七月 2020</span></span><span class="level-end"><span class="level-item tag">25</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2020/06/"><span class="level-start"><span class="level-item">六月 2020</span></span><span class="level-end"><span class="level-item tag">4</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2020/05/"><span class="level-start"><span class="level-item">五月 2020</span></span><span class="level-end"><span class="level-item tag">9</span></span></a></li><li><a class="level is-mobile" href="/blog/archives/2020/04/"><span class="level-start"><span class="level-item">四月 2020</span></span><span class="level-end"><span class="level-item tag">9</span></span></a></li></ul></div></div></div></div></div></div></section><footer class="footer"><div class="container"><div class="level"><div class="level-start"><a class="footer-logo is-block mb-2" href="/blog/"><img src="/blog/images/favicon.svg" alt="Koorye&#039;s Blog" height="28"></a><p class="is-size-7"><span>&copy; 2026 Koorye</span>  Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &amp; <a href="https://github.com/ppoffice/hexo-theme-icarus" target="_blank" rel="noopener">Icarus</a></p></div><div class="level-end"><div class="field has-addons"><p class="control"><a class="button is-transparent is-large" target="_blank" rel="noopener" title="Creative Commons" href="https://creativecommons.org/"><i class="fab fa-creative-commons"></i></a></p><p class="control"><a class="button is-transparent is-large" target="_blank" rel="noopener" title="Attribution 4.0 International" href="https://creativecommons.org/licenses/by/4.0/"><i class="fab fa-creative-commons-by"></i></a></p></div></div></div></div></footer><script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/moment@2.22.2/min/moment-with-locales.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js" defer></script><script>moment.locale("zh-cn");</script><script>var IcarusThemeSettings = {
+            article: {
+                highlight: {
+                    clipboard: true,
+                    fold: 'unfolded'
+                }
+            }
+        };</script><script src="/blog/js/column.js"></script><script src="/blog/js/animation.js"></script><a id="back-to-top" title="回到顶端" href="javascript:;"><i class="fas fa-chevron-up"></i></a><script data-pjax src="/blog/js/back_to_top.js" defer></script><!--!--><!--!--><!--!--><script src="https://cdn.jsdelivr.net/npm/cookieconsent@3.1.1/build/cookieconsent.min.js" defer></script><script>window.addEventListener("load", () => {
+      window.cookieconsent.initialise({
+        type: "info",
+        theme: "edgeless",
+        static: false,
+        position: "bottom-left",
+        content: {
+          message: "此网站使用Cookie来改善您的体验。",
+          dismiss: "知道了！",
+          allow: "允许使用Cookie",
+          deny: "拒绝",
+          link: "了解更多",
+          policy: "Cookie政策",
+          href: "https://www.cookiesandyou.com/",
+        },
+        palette: {
+          popup: {
+            background: "#edeff5",
+            text: "#838391"
+          },
+          button: {
+            background: "#4b81e8"
+          },
+        },
+      });
+    });</script><script src="https://cdn.jsdelivr.net/npm/lightgallery@1.10.0/dist/js/lightgallery.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/justifiedGallery@3.8.1/dist/js/jquery.justifiedGallery.min.js" defer></script><script>window.addEventListener("load", () => {
+            if (typeof $.fn.lightGallery === 'function') {
+                $('.article').lightGallery({ selector: '.gallery-item' });
+            }
+            if (typeof $.fn.justifiedGallery === 'function') {
+                if ($('.justified-gallery > p > .gallery-item').length) {
+                    $('.justified-gallery > p > .gallery-item').unwrap();
+                }
+                $('.justified-gallery').justifiedGallery();
+            }
+        });</script><!--!--><!--!--><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/contrib/auto-render.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/contrib/mhchem.min.js" defer></script><script>window.addEventListener("load", function() {
+            document.querySelectorAll('[role="article"] > .content').forEach(function(element) {
+                renderMathInElement(element);
+            });
+        });</script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js"></script><script src="/blog/js/pjax.js"></script><!--!--><!--!--><!--!--><script src="/blog/js/main.js" defer></script><script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.2/dist/mermaid.min.js"></script><div class="searchbox"><div class="searchbox-container"><div class="searchbox-header"><div class="searchbox-input-container"><input class="searchbox-input" type="text" placeholder="想要查找什么..."></div><a class="searchbox-close" href="javascript:;">×</a></div><div class="searchbox-body"></div></div></div><script data-pjax src="/blog/js/insight.js" defer></script><script data-pjax>document.addEventListener('DOMContentLoaded', function () {
+            loadInsight({"contentUrl":"/blog/content.json"}, {"hint":"想要查找什么...","untitled":"(无标题)","posts":"文章","pages":"页面","categories":"分类","tags":"标签"});
+        });</script></body></html>
