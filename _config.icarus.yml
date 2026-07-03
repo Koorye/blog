@@ -229,9 +229,9 @@ widgets:
         # Author name
         author: Koorye
         # Author title
-        author_title: 电子科技大学（UESTC）硕士研究生，研究方向为具身智能和视觉-语言模型
+        author_title: 北京智源人工智能研究院（BAAI）具身智能研究员
         # Author's current location
-        location: 中国·成都
+        location: 中国·北京
         # URL or path to the avatar image
         avatar: /images/avatar.png
         # Whether show the rounded avatar image
